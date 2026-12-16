@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Reto estilo Coddy (ED-Dev)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#FFF8EC; --sand-card:#FFFDF8; --sand-deep:#F3E7D2;
+    --sea:#0E7C86; --sea-dark:#095860; --coral:#FF7A59;
+    --ink:#163034; --code-bg:#0D1F22; --code-bar:#12292D;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;padding:18px 16px 40px;max-width:900px;margin:0 auto}
+  .display{font-family:Fraunces,Georgia,serif}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+
+  /* ---------- cabecera del reto ---------- */
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .back{width:38px;height:38px;border-radius:13px;background:var(--sand-card);border:1px solid rgba(14,124,134,.18);display:flex;align-items:center;justify-content:center;color:var(--sea);font-size:18px;cursor:pointer}
+  .crumb{font-size:13px;color:rgba(22,48,52,.6);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crumb b{color:var(--ink)}
+  .stars{flex:none;display:flex;align-items:center;gap:6px;background:var(--sand-card);border:1px solid rgba(14,124,134,.18);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+
+  /* ---------- tarjeta del reto ---------- */
+  .card{background:var(--sand-card);border:1px solid rgba(14,124,134,.14);border-radius:var(--radius);padding:18px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{font-size:12px;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:999px}
+  .chip.sea{background:var(--sea);color:var(--sand)}
+  .chip.lvl{background:rgba(255,122,89,.14);color:#B4452B}
+  .chip.plain{background:var(--sand-deep);color:rgba(22,48,52,.65)}
+  h1{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:15px;color:rgba(22,48,52,.72);margin-top:6px}
+
+  /* chips de código en el texto */
+  .c-chip{font-family:"JetBrains Mono",monospace;font-size:13px;background:rgba(14,124,134,.10);color:var(--sea-dark);border-radius:7px;padding:1px 6px;font-weight:500}
+  p.lead{font-size:15px;line-height:1.6;margin:10px 0}
+  .sec-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);margin:22px 0 10px}
+  .sec-label::after{content:"";flex:1;height:1px;background:rgba(14,124,134,.15)}
+
+  /* ---------- paneles de código ---------- */
+  .code{background:var(--code-bg);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(13,31,34,.55)}
+  .code-bar{display:flex;align-items:center;gap:8px;background:var(--code-bar);padding:9px 14px}
+  .dot{width:9px;height:9px;border-radius:50%}
+  .tab{font-family:"JetBrains Mono",monospace;font-size:12px;color:#9FC3C6;margin-left:6px}
+  .badge-file{font-size:11px;font-weight:600;color:#7EE7DC;background:rgba(126,231,220,.10);border-radius:6px;padding:3px 8px;margin-left:auto}
+  .code-body{padding:4px 0}
+  .line{display:flex;gap:12px;padding:3px 14px}
+  .ln{font-family:"JetBrains Mono",monospace;font-size:12px;color:rgba(255,248,236,.30);min-width:16px;text-align:right;user-select:none}
+  .lc{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:#EAF6F3;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .note{display:flex;gap:8px;padding:7px 14px 7px 42px;font-size:13px;line-height:1.5;color:rgba(255,248,236,.62)}
+  .note::before{content:"•";color:#FF9E80;font-weight:700}
+  .note b{color:#EAF6F3}
+  .note.hi{color:#7EE7DC}
+  .note.hi::before{color:#7EE7DC}
+
+  /* ---------- tarjeta desafío ---------- */
+  .challenge{border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(255,122,89,.10),rgba(255,122,89,.04));border:1px solid rgba(255,122,89,.30);margin-top:16px;display:flex;gap:12px;align-items:flex-start}
+  .challenge .ic{width:38px;height:38px;border-radius:12px;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .challenge .tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B4452B}
+  .challenge p{font-size:15px;line-height:1.5;margin-top:2px}
+
+  /* ---------- apuesta ---------- */
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .opt{display:flex;align-items:center;gap:12px;background:var(--sand);border:1.5px solid rgba(14,124,134,.16);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left}
+  .opt:hover{border-color:var(--sea)}
+  .opt.sel{border-color:var(--coral);background:rgba(255,122,89,.07)}
+  .opt .radio{width:20px;height:20px;border-radius:50%;border:2px solid rgba(14,124,134,.35);flex:none;display:flex;align-items:center;justify-content:center}
+  .opt.sel .radio{border-color:var(--coral)}
+  .opt.sel .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral)}
+  .opt .code-val{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600}
+  .opt .why{font-size:12.5px;color:rgba(22,48,52,.6);margin-left:auto;text-align:right;max-width:45%}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;border:0;border-radius:15px;padding:14px;font-family:Inter;font-size:15px;font-weight:700;color:#fff;background:var(--sea);cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--sea);border:1.5px solid rgba(14,124,134,.3)}
+  .btn.ghost:hover{background:rgba(14,124,134,.06)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  /* ---------- resultado inline ---------- */
+  .result{margin-top:12px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(126,231,220,.35);background:var(--code-bg)}
+  .result .r-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--code-bar);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7EE7DC}
+  .result .r-bar .st{margin-left:auto;font-size:11px;color:rgba(255,248,236,.5);font-weight:500;letter-spacing:0}
+  .result pre{padding:12px 14px;font-family:"JetBrains Mono",monospace;font-size:14px;color:#7EE7DC;line-height:1.5}
+  .result .r-exp{padding:0 14px 12px;font-size:13.5px;line-height:1.55;color:rgba(255,248,236,.72)}
+  .result .r-exp b{color:#EAF6F3}
+  .result.wrong{border-color:rgba(255,158,128,.4)}
+  .result.wrong .r-bar{color:#FF9E80}
+
+  /* ---------- bloques compactos ---------- */
+  .mini{border-radius:16px;background:var(--sand);border:1px solid rgba(14,124,134,.14);padding:14px 16px;margin-top:10px}
+  .mini .q{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.45}
+  .mini .q .em{font-size:17px}
+  .mini .a{font-size:13.5px;line-height:1.55;color:rgba(22,48,52,.75);margin-top:6px}
+  .mini .a b{color:var(--ink)}
+
+  /* ---------- pie del reto ---------- */
+  .foot{margin-top:26px;padding-top:18px;border-top:1px solid rgba(14,124,134,.15)}
+  .dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+  .dot2{width:9px;height:9px;border-radius:50%;background:rgba(14,124,134,.2)}
+  .dot2.cur{background:var(--coral);transform:scale(1.25)}
+  .dot2.done{background:var(--sea)}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .navbtn{border:1.5px solid rgba(14,124,134,.25);background:transparent;border-radius:14px;padding:12px;font-family:Inter;font-size:13.5px;font-weight:600;color:var(--sea);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+  .navbtn span{font-size:11px;font-weight:500;color:rgba(22,48,52,.5)}
+  .navbtn.next{justify-self:end;text-align:right;align-items:flex-end;background:var(--coral);border-color:var(--coral);color:#fff}
+  .navbtn.next span{color:rgba(255,255,255,.75)}
+  .navbtn:disabled{opacity:.4}
+
+  .nota{margin-top:22px;font-size:12px;color:rgba(22,48,52,.55);background:var(--sand-deep);border-radius:12px;padding:10px 14px;line-height:1.55}
+
+  @media (min-width:760px){
+    body{padding:28px 24px 56px}
+    h1{font-size:38px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- CABECERA: migas + estrellas -->
+  <div class="topbar">
+    <div class="back" title="Volver al mapa">←</div>
+    <div class="crumb">N1 · Lee y apuesta <b>› 1.1 ¿Qué imprime?</b></div>
+    <div class="stars">★ 3 / 4</div>
+  </div>
+
+  <div class="card">
+    <!-- TARJETA DEL RETO -->
+    <div class="chips">
+      <span class="chip sea">1.1 · RETO 1 DE 4</span>
+      <span class="chip lvl">PRINCIPIANTE</span>
+      <span class="chip plain">PYODIDE REAL</span>
+    </div>
+    <h1 class="display">Lee antes de correr</h1>
+    <p class="sub">Un agente generó esta configuración para limpiar nombres. Tú decides qué imprime antes de apostar.</p>
+
+    <!-- 🟢 LA IDEA -->
+    <div class="sec-label">🟢 La idea</div>
+    <p class="lead">Un diccionario guarda <span class="c-chip">nombre → valor</span>. Cuando la llave no existe, <span class="c-chip">.get()</span> devuelve el segundo valor: el <b>por defecto</b>.</p>
+
+    <!-- 🔍 CÓDIGO PASO A PASO -->
+    <div class="sec-label">🔍 Código paso a paso</div>
+    <div class="code">
+      <div class="code-bar">
+        <span class="dot" style="background:#FF7A59"></span><span class="dot" style="background:#FFE082"></span><span class="dot" style="background:#7EE7DC"></span>
+        <span class="tab">n1-1.py</span><span class="badge-file">PYTHON REAL</span>
+      </div>
+      <div class="code-body">
+        <div class="line"><span class="ln">1</span><span class="lc">agenda = {"Luis": "no está", "Ana": "sí está"}</span></div>
+        <div class="note"><span>El diccionario arranca con dos llaves: <b>Luis</b> y <b>Ana</b>.</span></div>
+        <div class="line"><span class="ln">2</span><span class="lc">valor = agenda.get("Luis", "no está")</span></div>
+        <div class="note"><span><b>.get(llave, por_defecto)</b>: como «Luis» sí existe, devuelve su valor, no el por defecto.</span></div>
+        <div class="line"><span class="ln">3</span><span class="lc">print(valor)</span></div>
+        <div class="note hi"><span><b>Resultado en pantalla: <code style="all:unset;font-family:'JetBrains Mono'">no está</code></b></span></div>
+      </div>
+    </div>
+
+    <!-- 💡 EJEMPLO TEMPORAL -->
+    <div class="sec-label">💡 Ejemplo temporal</div>
+    <div class="code">
+      <div class="code-bar">
+        <span class="dot" style="background:#FF7A59"></span><span class="dot" style="background:#FFE082"></span><span class="dot" style="background:#7EE7DC"></span>
+        <span class="tab">ejemplo.py</span><span class="badge-file">PRACTICA SIN TOCAR EL RETO</span>
+      </div>
+      <div class="code-body">
+        <div class="line"><span class="ln">1</span><span class="lc">notas = {"Ana": 8}</span></div>
+        <div class="line"><span class="ln">2</span><span class="lc">print(notas.get("Luis", 0))</span></div>
+        <div class="note hi"><span><b>Resultado: 0</b> — «Luis» no está, entonces entra el por defecto.</span></div>
+      </div>
+    </div>
+
+    <!-- 🎯 APUESTA -->
+    <div class="sec-label">🎯 Aposta tu respuesta</div>
+    <div class="opts">
+      <label class="opt"><span class="radio"></span><span class="code-val">busca</span><span class="why">El .get siempre devuelve el por defecto</span></label>
+      <label class="opt"><span class="radio"></span><span class="code-val">no está</span><span class="why">El valor real de «Luis»</span></label>
+      <label class="opt sel"><span class="radio"></span><span class="code-val">Ana · sí está</span><span class="why">Se imprime la primera llave</span></label>
+      <label class="opt"><span class="radio"></span><span class="code-val">0</span><span class="why">El por defecto del ejemplo temporal</span></label>
+    </div>
+    <button class="btn" disabled>▶ Verificar con Python</button>
+
+    <!-- RESULTADO INLINE (aparece aquí mismo, sin ventana flotante) -->
+    <div class="result">
+      <div class="r-bar">✔ Salida real verificada <span class="st">Pyodide · 0.4 s</span></div>
+      <pre>no está</pre>
+      <div class="r-exp">Tu respuesta era <b>«Ana · sí está»</b> y la salida real es <b>«no está»</b>: <b>.get()</b> devuelve el valor de la llave, y el por defecto solo entra si la llave <b>no existe</b>. Tu estrella sigue intacta — ajusta y vuelve a verificar.</div>
+    </div>
+
+    <!-- ✅ COMPROBAD -->
+    <div class="sec-label">✅ Comprobad vuestro turno</div>
+    <div class="mini">
+      <div class="q"><span class="em">❓</span>¿Qué devuelve <span class="c-chip">notas.get("Luis", 0)</span> si "Luis" no está?</div>
+      <div class="a">Devuelve <b>0</b>: la llave no existe, así que se usa el segundo valor de <span class="c-chip">.get()</span>.</div>
+    </div>
+
+    <!-- PIE: anterior / siguiente + progreso -->
+    <div class="foot">
+      <div class="dots">
+        <span class="dot2 done"></span><span class="dot2 cur"></span><span class="dot2"></span><span class="dot2"></span>
+      </div>
+      <div class="nav">
+        <button class="navbtn" disabled><span>ANTERIOR</span>Reto 1 · Print</button>
+        <button class="navbtn next"><span>SIGUIENTE</span>Reto 2 · Tipo →</button>
+      </div>
+      <p class="nota">Nota del mockup: esto es solo la <b>forma</b> de mostrar (mecanismo de Coddy). Los colores, la tipografía y el contenido son los nuestros, ED-Dev. Falta tu «va» para codearlo.</p>
+    </div>
+  </div>
+
+</body>
+</html>

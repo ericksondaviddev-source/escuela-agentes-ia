@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFF8EC" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Escuela Agentes IA · Lee y apuesta" />
+    <meta property="og:description" content="Aprende a leer, predecir y verificar código Python antes de confiar en un agente de IA." />
+    <meta property="og:image" content="/icon-512.png" />
+
+    <script>try{var t=localStorage.getItem('ed_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+    <title>Escuela Agentes IA · Lee y apuesta</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230E7C86'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23FFF8EC'/%3E%3Cpath d='M32 20l3.2 6.8 7.5 1.1-5.4 5.2 1.3 7.4L32 36.9l-6.6 3.6 1.3-7.4-5.4-5.2 7.5-1.1z' fill='%23FF7A59'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-sand text-ink antialiased selection:bg-coral/25 selection:text-ink">
+    <div id="app" x-data="escuelaAgentesApp()" x-init="init()" class="min-h-dvh flex flex-col items-center">
+      <!-- Contenedor móvil-primero Costeña Dev (70% arena · 20% mar · 10% coral) -->
+      <div class="w-full max-w-[440px] sm:max-w-[680px] xl:max-w-[820px] min-h-dvh flex flex-col relative bg-sand sm:shadow-[0_24px_70px_-20px_rgba(14,124,134,0.18)] sm:border-x sm:border-sea/10 overflow-x-hidden">
+        <!-- Top Bar persistente -->
+        <header class="sticky top-0 z-30 backdrop-blur-md bg-sand/92 border-b border-sea/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <template x-if="view === 'level'">
+              <button
+                type="button"
+                @click="goToMap()"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand-card border border-sea/15 text-sea hover:bg-sea/10 active:scale-95 transition cursor-pointer shrink-0"
+                aria-label="Volver al mapa"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+            </template>
+            <template x-if="view === 'map'">
+              <div class="w-9 h-9 rounded-full bg-sea text-sand flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+              </div>
+            </template>
+
+            <div class="min-w-0">
+              <p class="text-[13px] font-semibold uppercase tracking-[0.14em] text-sea leading-none">
+                ED-Dev · Escuela IA
+              </p>
+              <h1
+                class="font-display text-[19px] font-semibold text-ink truncate leading-tight mt-0.5"
+                x-text="view === 'map' ? 'Ruta del Ingeniero' : currentLevelCode() + ' · ' + currentLevel().title"
+              ></h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Progreso de estrellas de los niveles jugados -->
+            <div
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[13px] font-semibold border tabular-nums transition-all"
+              :class="openLevelsDone() ? 'bg-coral/15 border-coral/40 text-ink' : 'bg-sand-card border-sea/15 text-ink/75'"
+              :title="'Retos con estrella: ' + earnedStarsCount()"
+            >
+              <i
+                data-lucide="star"
+                class="w-3.5 h-3.5"
+                :class="earnedStarsCount() > 0 ? 'text-coral fill-coral' : 'text-sea/40'"
+              ></i>
+              <span x-text="earnedStarsCount() + ' / ' + challenges.length"></span>
+            </div>
+
+
+            <!-- Ambiente río ED-Dev -->
+            <button
+              type="button"
+              id="ambience-btn"
+              @click="toggleAmbience()"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand-card border border-sea/15 text-sea hover:bg-sea/10 active:scale-95 transition cursor-pointer"
+              :aria-label="ambienceOn ? 'Apagar sonido de río' : 'Encender sonido de río'"
+              :title="ambienceOn ? 'Río encendido' : 'Río apagado'"
+              :class="ambienceOn ? 'bg-sea/15' : ''"
+            >
+              <svg x-show="ambienceOn" class="w-4 h-4 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4-2 5-1"/><path d="M2 13c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4-2 5-1"/><path d="M2 18c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 4-2 5-1"/></svg><svg x-show="!ambienceOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            </button>
+
+            <!-- Tema claro/oscuro ED-Dev -->
+            <button
+              type="button"
+              @click="toggleTheme()"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand-card border border-sea/15 text-sea hover:bg-sea/10 active:scale-95 transition cursor-pointer"
+              :aria-label="theme === 'dark' ? 'Pasar a tema claro' : 'Pasar a tema oscuro'"
+              :title="theme === 'dark' ? 'Tema oscuro activo' : 'Tema claro activo'"
+            >
+              <i x-show="theme !== 'dark'" data-lucide="moon" class="w-4 h-4"></i>
+              <i x-show="theme === 'dark'" data-lucide="sun" class="w-4 h-4"></i>
+            </button>
+            <!-- Control de sonido UI ED-Dev -->
+            <button
+              type="button"
+              @click="toggleSound()"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand-card border border-sea/15 text-sea hover:bg-sea/10 active:scale-95 transition cursor-pointer"
+              :aria-label="soundEnabled ? 'Silenciar sonidos' : 'Activar sonidos'"
+              :title="soundEnabled ? 'Sonido ED-Dev activo' : 'Sonido silenciado'"
+            >
+              <i x-show="soundEnabled" data-lucide="volume-2" class="w-4 h-4"></i>
+              <i x-show="!soundEnabled" data-lucide="volume-x" class="w-4 h-4 text-ink/45"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- VISTA 1: MAPA DE NIVELES (N1 abierto, N2–Boss próximamente) -->
+        <main x-show="view === 'map'" x-cloak class="flex-1 flex flex-col px-4 sm:px-6 pt-5 pb-10">
+          <!-- Hero editorial -->
+          <section class="map-reveal rounded-3xl bg-sand-card border border-sea/14 p-5 shadow-[0_10px_30px_-16px_rgba(14,124,134,0.16)] mb-6 relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-sea/8 pointer-events-none"></div>
+            <div class="absolute -right-2 bottom-2 w-12 h-12 rounded-full bg-coral/12 pointer-events-none"></div>
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-sea bg-sea/10 px-2.5 py-1 rounded-full">
+              <i data-lucide="sparkles" class="w-3 h-3 text-coral"></i>
+              <span>Pieza 1 · Costeña Dev</span>
+            </span>
+            <h2 class="font-display text-[28px] leading-[1.12] font-semibold text-ink mt-3">
+              Lee el código del agente <span class="italic text-sea">antes de ejecutarlo</span>.
+            </h2>
+            <p class="text-[15px] text-ink/75 mt-2 leading-relaxed">
+              Apuesta qué hace Python, verifica en tu propio navegador con Python real y caza el bug antes de que llegue a producción.
+            </p>
+          </section>
+
+          <!-- Diccionario · Desarrollo de Software Asistido por Agentes 2027 (arranca cerrado) -->
+          <section class="map-reveal rounded-3xl bg-sand-card/70 border border-sea/12 p-4 mb-6" aria-label="Diccionario 2027: desarrollo de software asistido por agentes">
+            <button
+              type="button"
+              @click="diccOpen = !diccOpen"
+              :aria-expanded="diccOpen"
+              aria-controls="dicc-lista"
+              class="w-full flex items-center justify-between gap-2 cursor-pointer text-left"
+            >
+              <span class="flex flex-wrap items-center gap-2">
+                <i data-lucide="book-open" class="w-4 h-4 text-sea"></i>
+                <span class="text-[13px] font-semibold uppercase tracking-[0.14em] text-sea">Diccionario</span>
+                <span class="tabular-nums text-[12px] px-1.5 py-0.5 rounded-full bg-sea/10 text-sea" x-text="diccTotal() + ' términos'"></span>
+              </span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sea transition-transform shrink-0" :class="diccOpen ? 'rotate-180' : ''"></i>
+            </button>
+
+            <div id="dicc-lista" x-show="diccOpen" x-transition class="mt-4 space-y-4">
+              <template x-for="item in agente2027" :key="item.categoria">
+                <div>
+                  <p class="font-mono text-[12px] font-semibold uppercase tracking-wider text-sea/70" x-text="item.categoria"></p>
+                  <div class="grid grid-cols-2 gap-2 mt-1.5">
+                    <template x-for="term of item.terminos" :key="term.term">
+                      <button
+                        type="button"
+                        @click="diccTerm = { term: term.term, definicion: term.definicion, ejemplo: term.ejemplo, categoria: item.categoria }"
+                        class="text-left rounded-xl bg-sand border border-sea/12 px-3 py-2 hover:border-sea/40 hover:bg-sea/5 transition cursor-pointer"
+                      >
+                        <span class="font-mono text-[13px] font-semibold text-sea" x-text="term.term"></span>
+                        <span class="block text-[11px] text-ink/60 leading-tight mt-0.5 line-clamp-2" x-text="term.definicion"></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </section>
+
+          <!-- Hoja de detalle del diccionario: se abre al tocar una tarjeta -->
+          <div x-show="diccTerm" x-transition.opacity class="fixed inset-0 z-40 bg-black/40" @click="diccTerm = null" aria-hidden="true"></div>
+          <div
+            x-show="diccTerm"
+            x-transition
+            role="dialog"
+            aria-modal="true"
+            :aria-label="diccTerm ? 'Detalle de ' + diccTerm.term : 'Detalle del término'"
+            @keydown.escape.window="diccTerm = null"
+            class="fixed z-50 inset-x-0 bottom-0 sm:inset-0 sm:m-auto sm:max-w-md sm:max-h-[70vh] rounded-t-3xl sm:rounded-3xl bg-sand-card border border-sea/20 shadow-2xl p-5 pb-8 max-h-[75vh] overflow-y-auto"
+          >
+            <template x-if="diccTerm">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-sea/60" x-text="diccTerm.categoria"></p>
+                    <h3 class="font-mono text-lg font-bold text-sea mt-0.5" x-text="diccTerm.term"></h3>
+                  </div>
+                  <button type="button" @click="diccTerm = null" aria-label="Cerrar" class="w-11 h-11 rounded-full bg-sea/10 text-sea flex items-center justify-center cursor-pointer shrink-0 text-xl leading-none">×</button>
+                </div>
+                <p class="text-[14px] text-ink/80 leading-relaxed mt-3" x-text="diccTerm.definicion"></p>
+                <div class="mt-3 rounded-xl bg-[#0D1F22] p-3">
+                  <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FFC46B]">Ejemplo real</p>
+                  <p class="font-mono text-[12.5px] text-[#EAF6F3] mt-1 whitespace-pre-wrap leading-snug" x-text="diccTerm.ejemplo"></p>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <!-- Cuaderno de reglas del microcurso -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-1.5" aria-label="Qué reglas faltan">
+              <template x-for="ch in allChallenges()" :key="'chip-' + ch.id">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[12px] font-semibold transition"
+                  :class="ruleFor(ch.id)
+                    ? 'bg-sea/12 border-sea/40 text-sea'
+                    : 'bg-sand border-sea/15 text-ink/45'"
+                  :title="ruleFor(ch.id)
+                    ? 'Aprendida: ' + ruleFor(ch.id).text
+                    : 'Falta la regla de ' + ch.shortLabel"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full shrink-0"
+                    :class="ruleFor(ch.id) ? 'bg-sea' : 'bg-ink/25'"
+                  ></span>
+                  <span x-text="ch.shortLabel"></span>
+                </span>
+              </template>
+            </div>
+            <button
+              type="button"
+              @click="notebookOpen = !notebookOpen; refreshIcons()"
+              class="inline-flex items-center gap-2 rounded-xl bg-sand-card border border-sea/15 px-3 py-2 text-[13px] font-semibold text-sea hover:bg-sea/5 transition cursor-pointer"
+            >
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Mis reglas</span>
+              <span class="tabular-nums text-[13px] px-1.5 py-0.5 rounded-full bg-sea/10" x-text="learnedRuleCount() + ' / ' + totalRules()"></span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" :class="notebookOpen ? 'rotate-180' : ''"></i>
+            </button>
+          </div>
+
+          <template x-if="notebookOpen">
+            <section class="map-reveal rounded-3xl bg-sand-card/70 border border-sea/12 p-4 mb-6 space-y-2" aria-label="Mis reglas aprendidas">
+              <p class="text-[13px] font-bold uppercase tracking-[0.14em] text-sea">Mi cuaderno</p>
+              <template x-for="ch in allChallenges()" :key="'rule-' + ch.id">
+                <div class="rounded-xl bg-sand border border-sea/12 px-3 py-2">
+                  <p class="text-[12px] font-semibold text-sea" x-text="ch.shortLabel"></p>
+                  <p class="text-[13px] text-ink/75 leading-snug mt-0.5" x-text="ruleFor(ch.id) ? ruleFor(ch.id).text : 'Aún no: completa su microcurso o el reto.'"></p>
+                </div>
+              </template>
+            </section>
+          </template>
+
+          <!-- Mapa de ruta -->
+          <section aria-label="Mapa de niveles" class="relative flex-1 flex flex-col">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <h3 class="text-[13px] font-semibold uppercase tracking-[0.14em] text-sea">Mapa de la ruta</h3>
+              <span
+                class="text-[13px] font-medium text-ink/65"
+                x-text="mapSummary()"
+              ></span>
+            </div>
+
+            <div class="relative pl-6 space-y-4">
+              <!-- Línea conectora vertical -->
+              <div class="absolute left-[19px] top-7 bottom-9 w-[3px] rounded-full bg-sea/15 overflow-hidden">
+                <div
+                  class="w-full bg-sea transition-all duration-700"
+                  :style="'height: ' + mapProgressPct() + '%'"
+                ></div>
+              </div>
+
+              <template x-for="lvl in mapLevels" :key="lvl.id">
+                <article class="map-reveal relative">
+                  <!-- Nodo de ruta abierto (N1, N2, …) -->
+                  <template x-if="lvl.status === 'open'">
+                    <div>
+                      <div
+                        class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] border-sand text-sand flex items-center justify-center z-10 shadow-sm transition-colors"
+                        :class="isLevelComplete(lvl.id) ? 'bg-coral' : 'bg-sea'"
+                      >
+                        <i x-show="!isLevelComplete(lvl.id)" data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i>
+                        <i x-show="isLevelComplete(lvl.id)" data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                      </div>
+
+                      <div
+                        class="rounded-3xl border-2 p-5 bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)] transition-all"
+                        :class="isLevelComplete(lvl.id) ? 'border-coral/70' : 'border-sea'"
+                      >
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <div class="flex items-center flex-wrap gap-2">
+                              <span
+                                class="text-[13px] font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full transition-colors"
+                                :class="isLevelComplete(lvl.id) ? 'bg-coral/15 text-ink' : 'bg-sea text-sand'"
+                                x-text="lvl.code + (isLevelComplete(lvl.id) ? ' · Superado' : ' · Abierto')"
+                              ></span>
+                              <span
+                                class="text-[13px] font-semibold px-2.5 py-0.5 rounded-full"
+                                :class="isLevelComplete(lvl.id) ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                                x-text="isLevelComplete(lvl.id) ? '★ Boss superado' : lvl.badge"
+                              ></span>
+                            </div>
+                            <h4 class="font-display text-[28px] font-bold text-ink mt-2 tracking-tight leading-tight" x-text="lvl.title"></h4>
+                            <p class="text-[15px] text-ink/75 mt-1 leading-snug" x-text="lvl.subtitle"></p>
+                          </div>
+
+                          <div
+                            class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border"
+                            :class="isLevelComplete(lvl.id) ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                          >
+                            <i data-lucide="star" class="w-5 h-5" :class="isLevelComplete(lvl.id) ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                          </div>
+                        </div>
+
+                        <!-- Chips de los retos de este nivel -->
+                        <div class="mt-4 pt-3.5 border-t border-sea/10 grid grid-cols-2 gap-1.5">
+                          <template x-for="ch in challengesFor(lvl.id)" :key="ch.id">
+                            <div
+                              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[13px] font-medium border"
+                              :class="isChallengeDone(ch.id)
+                                ? 'bg-sea/10 border-sea/25 text-sea font-semibold'
+                                : 'bg-sand border-sea/10 text-ink/70'"
+                            >
+                              <i
+                                :data-lucide="isChallengeDone(ch.id) ? 'check-circle-2' : (ch.isBoss ? 'flame' : 'terminal')"
+                                class="w-3.5 h-3.5 shrink-0"
+                                :class="isChallengeDone(ch.id) ? 'text-sea' : (ch.isBoss ? 'text-coral' : 'text-ink/45')"
+                              ></i>
+                              <span class="truncate" x-text="ch.shortLabel"></span>
+                            </div>
+                          </template>
+                        </div>
+
+                        <button
+                          type="button"
+                          @click="enterLevel(lvl.id, false)"
+                          class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-[15px] flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-sm cursor-pointer"
+                          :class="isLevelComplete(lvl.id) ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                        >
+                          <span
+                            x-text="isLevelComplete(lvl.id)
+                              ? 'Repasar ' + lvl.code + ' (sin castigo)'
+                              : (earnedStarsCount() > 0 ? 'Continuar ' + lvl.code : 'Jugar ' + lvl.code)"
+                          ></span>
+                          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </template>
+
+                  <!-- Nodos N2–Boss: Próximamente -->
+                  <template x-if="lvl.status === 'soon'">
+                    <div>
+                      <div
+                        class="absolute -left-6 top-5 w-7 h-7 rounded-full border-[3px] border-sand flex items-center justify-center z-10"
+                        :class="lvl.isBoss ? 'bg-coral/20 text-coral' : 'bg-sand-deep text-ink/45'"
+                      >
+                        <i :data-lucide="lvl.isBoss ? 'award' : 'lock'" class="w-3 h-3"></i>
+                      </div>
+
+                      <button
+                        type="button"
+                        @click="tapSoonLevel(lvl)"
+                        class="w-full text-left rounded-3xl border p-4 transition cursor-pointer active:scale-[0.99]"
+                        :class="lvl.isBoss
+                          ? 'border-coral/25 bg-sand-card/80 hover:border-coral/45'
+                          : 'border-sea/14 bg-sand-deep/55 opacity-85 hover:opacity-100'"
+                      >
+                        <div class="flex items-center justify-between gap-3">
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                              <span class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink/55" x-text="lvl.number"></span>
+                              <span class="text-[12px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full bg-sand border border-sea/15 text-ink/60">
+                                Próximamente
+                              </span>
+                            </div>
+                            <h4 class="font-display text-xl font-semibold text-ink/75 mt-0.5 leading-snug" x-text="lvl.title"></h4>
+                            <p class="text-[13px] text-ink/55 mt-0.5 leading-snug" x-text="lvl.subtitle"></p>
+                          </div>
+                          <span class="w-9 h-9 rounded-2xl bg-sand border border-sea/15 flex items-center justify-center text-ink/45 shrink-0">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                          </span>
+                        </div>
+                      </button>
+                    </div>
+                  </template>
+                </article>
+              </template>
+            </div>
+          </section>
+
+          <!-- Toast discreto para nodos próximos -->
+          <div
+            x-show="lockedToast"
+            x-transition.opacity.duration.200ms
+            x-cloak
+            class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-full bg-ink text-sand text-[13px] font-medium shadow-lg flex items-center gap-2 max-w-[92vw] whitespace-nowrap"
+          >
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-coral shrink-0"></i>
+            <span x-text="lockedToast"></span>
+          </div>
+
+              <!-- VIDEO-CURSO ED-Dev: 35 videos verticales, carga al abrir cada uno -->
+    <section id="video-curso" class="px-4 sm:px-6 py-10 max-w-3xl mx-auto w-full">
+      <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-sea/60">Videos · aprende mirando</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">Teoría + retos, en video de 1 minuto</h2>
+      <p class="text-[13px] text-ink/60 mt-1">Los videos de la app, la playlist recomendada de Soy Dalto y, pronto, nuestro curso en YouTube. Nada carga solo: abre lo que quieras ver.</p>
+
+      <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden mt-5">
+        <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+          <i data-lucide="play" class="w-5 h-5 text-coral shrink-0"></i>
+          <span>Curso en la app · 63 videos</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto transition-transform group-open:rotate-180"></i>
+        </summary>
+        <template x-if="!videosLocales">
+          <p class="px-4 pb-3 text-[13px] text-ink/60 leading-snug">Los videos se publicarán en YouTube primero. Mientras tanto puedes usar todo el mapa, los retos y el diccionario.</p>
+        </template>
+        <template x-if="videosLocales">
+        <div class="grid sm:grid-cols-2 gap-3 p-3">
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V00 · Cómo usar esta escuela</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v00.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V01 · Qué es un programa</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v01.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V02 · Reto 1.1 ¿Qué imprime?</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v02.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V03 · Tipos: texto, número, bool y None</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v03.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V04 · Reto 1.2 Predice el tipo</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v04.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V05 · Qué es un test: assert</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v05.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V06 · Reto 1.3 El test decide</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v06.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V07 · Boss 1.4 Caza el bug</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v07.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V08 · for y range: el barrido</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v08.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V09 · Reto 2.1 Cuenta hasta donde digas</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v09.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V10 · while: repetir mientras</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v10.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V11 · Reto 2.2 El contador que decide</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v11.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V12 · Casos borde: contar fallos</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v12.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V13 · Reto 2.3 El test cuenta</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v13.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V14 · Boss 2.4 Tres asserts que mandan</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v14.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V15 · Caza el bug: los errores</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v15.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V16 · Escribe la spec</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v16.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V17 · Haz scripts</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v17.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V18 · Tu skill verificada</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v18.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V19 · Reto 3.1 El nombre mal escrito</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v19.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V20 · Reto 3.2 La clave que no está</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v20.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V21 · Reto 3.3 La posición que no existe</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v21.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V22 · Boss 3.4 El divisor cero disfrazado</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v22.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V23 · Reto 4.1 La función que promete doble</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v23.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V24 · Reto 4.2 Vacío devuelve 0, dice la spec</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v24.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V25 · Reto 4.3 Texto entra, texto sale</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v25.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V26 · Boss 4.4 Dos asserts salidos de la spec</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v26.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V27 · Reto 5.1 Cuenta los a.txt sin mirarlos</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v27.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V28 · Reto 5.2 El total de ventas sin calculadora</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v28.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V29 · Reto 5.3 Copias cada 6 horas</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v29.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V30 · Boss 5.4 Inventario con respaldo</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v30.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V31 · Skill B.1 Tu primera skill: promedio</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v31.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V32 · Skill B.2 El typo que delata al agente</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v32.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V33 · Skill B.3 La suite que cuenta, no opina</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v33.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V34 · Boss Final B.4 La guardia que cierra el curso</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v34.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V35 · Reto 6.1 Explica el módulo</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v35.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V36 · Reto 6.2 Sigue el dato</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v36.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V37 · Reto 6.3 Huele el patrón</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v37.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V38 · 6.4 Boss · cambio seguro</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v38.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V39 · Reto 7.1 Entrada del proyecto</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v39.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V40 · Reto 7.2 El dato viaja</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v40.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V41 · Reto 7.3 Quién usa esto</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v41.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V42 · 7.4 Boss · cambio con impacto</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v42.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V43 · Reto 8.1 Estrategia</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v43.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V44 · Reto 8.2 Adaptador</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v44.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V45 · Reto 8.3 Repositorio</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v45.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V46 · 8.4 Boss · observador</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v46.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V47 · Reto 9.1 Archivos y carpetas</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v47.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V48 · Reto 9.2 Texto y datos</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v48.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V49 · Reto 9.3 Listas y diccionarios</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v49.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V50 · 9.4 Boss · datos sucios</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v50.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V51 · Reto 10.1 Fechas y rangos</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v51.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V52 · Reto 10.2 Automatizar lo repetido</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v52.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V53 · Reto 10.3 Llamar otras herramientas</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v53.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V54 · 10.4 Boss · empaquetar</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v54.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V55 · Reto 11.1 La spec completa</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v55.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V56 · Reto 11.2 El bug del agente</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v56.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V57 · Reto 11.3 La lista de revisión</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v57.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V58 · 11.4 Boss · el ciclo</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v58.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V59 · Reto 12.1 El número manda</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v59.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V60 · Reto 12.2 Mutación</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v60.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V61 · Reto 12.3 Refactor medido</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v61.mp4"></video>
+          </details>
+          <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden">
+            <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-5 h-5 text-coral shrink-0"></i><span>V62 · 12.4 Boss · antes y después</span>
+            </summary>
+            <video controls preload="none" playsinline class="w-full block bg-[#0D1F22]" src="/videos/v62.mp4"></video>
+          </details>
+        </div>
+        </template>
+      </details>
+
+      <!-- Recomendados · Soy Dalto (playlists externas: el iframe solo carga al tocar) -->
+      <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden mt-3">
+        <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+          <i data-lucide="play" class="w-5 h-5 text-coral shrink-0"></i>
+          <span>Recomendados · Soy Dalto</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 ml-auto transition-transform group-open:rotate-180"></i>
+        </summary>
+        <div class="p-3 space-y-3">
+          <template x-for="v in videosExternos" :key="v.id">
+            <div class="rounded-xl border border-sea/12 bg-sand overflow-hidden">
+              <button
+                type="button"
+                @click="videoAbierto = videoAbierto === v.id ? null : v.id"
+                :aria-expanded="videoAbierto === v.id"
+                class="w-full text-left px-4 py-3 flex items-center gap-3 cursor-pointer hover:bg-sea/5 transition"
+              >
+                <i data-lucide="play" class="w-4 h-4 text-coral shrink-0"></i>
+                <span class="min-w-0">
+                  <span class="block text-[14px] font-semibold text-sea" x-text="v.titulo"></span>
+                  <span class="block text-[12px] text-ink/55" x-text="v.canal + ' · ' + v.nota"></span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-sea ml-auto shrink-0 transition-transform" :class="videoAbierto === v.id ? 'rotate-180' : ''"></i>
+              </button>
+              <template x-if="videoAbierto === v.id">
+                <div class="aspect-video bg-[#0D1F22]">
+                  <iframe
+                    class="w-full h-full"
+                    :src="'https://www.youtube-nocookie.com/embed/videoseries?list=' + v.playlist"
+                    :title="v.titulo"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+      </details>
+
+      <!-- Nuestro curso en YouTube: el grupo se oculta mientras no haya links -->
+      <template x-if="youtubeCurso.length">
+        <details class="group bg-sand-card border border-sea/15 rounded-2xl overflow-hidden mt-3">
+          <summary class="cursor-pointer px-4 py-3 font-semibold text-sea list-none flex items-center gap-2">
+            <i data-lucide="play" class="w-5 h-5 text-coral shrink-0"></i>
+            <span>Nuestro curso en YouTube</span>
+            <span class="tabular-nums text-[12px] px-1.5 py-0.5 rounded-full bg-sea/10 text-sea" x-text="youtubeCurso.length"></span>
+            <i data-lucide="chevron-down" class="w-4 h-4 ml-auto transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="p-3 grid sm:grid-cols-2 gap-2">
+            <template x-for="vid in youtubeCurso" :key="vid.id">
+              <a :href="vid.url" target="_blank" rel="noopener" class="rounded-xl border border-sea/12 bg-sand px-3 py-2 hover:bg-sea/5 transition">
+                <span class="block text-[14px] font-semibold text-sea" x-text="vid.titulo"></span>
+                <span class="block text-[11px] uppercase tracking-wider text-ink/50" x-text="vid.nivel"></span>
+              </a>
+            </template>
+          </div>
+        </details>
+      </template>
+    </section>
+
+<footer class="mt-8 pt-4 border-t border-sea/10 flex items-center justify-between text-[13px] text-ink/55">
+            <span>ED-Dev · Escuela Agentes IA</span>
+            <button
+              x-show="earnedStarsCount() > 0 || progress.starsSpent > 0 || Object.keys(progress.unlockedHints).length > 0"
+              type="button"
+              @click="resetProgress()"
+              class="inline-flex items-center gap-1.5 min-h-[44px] px-2 -mx-2 rounded-lg hover:text-sea hover:bg-sea/5 transition cursor-pointer"
+            >
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Reiniciar progreso</span>
+            </button>
+          </footer>
+        </main>
+
+        <!-- VISTA 2: NIVEL 1 JUGABLE -->
+        <main x-show="view === 'level'" x-cloak class="flex-1 flex flex-col px-4 sm:px-6 pt-4 pb-10">
+          <!-- Stepper de los 4 mini-niveles -->
+          <nav :aria-label="'Retos de ' + currentLevelCode()" class="grid grid-cols-4 gap-1 bg-sand-card p-1.5 rounded-2xl border border-sea/12 mb-3">
+            <template x-for="(ch, idx) in challenges" :key="ch.id">
+              <button
+                type="button"
+                @click="selectMiniLevel(idx)"
+                class="py-2 px-1 rounded-xl text-[12.5px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer"
+                :class="levelScreen === 'play' && currentIndex === idx
+                  ? (ch.isBoss ? 'bg-coral text-sand shadow-xs' : 'bg-sea text-sand shadow-xs')
+                  : (isChallengeDone(ch.id) ? 'bg-sea/10 text-sea' : 'text-ink/65 hover:bg-sand-deep/60')"
+              >
+                <i x-show="isChallengeDone(ch.id)" data-lucide="check" class="w-2.5 h-2.5 shrink-0"></i>
+                <span class="whitespace-nowrap" x-text="ch.shortLabel"></span>
+              </button>
+            </template>
+          </nav>
+
+          <!-- Indicador de Pyodide en segundo plano -->
+          <div class="flex items-center justify-between gap-2 px-1 mb-4 text-[13px]">
+            <div class="inline-flex items-center gap-1.5 font-medium">
+              <span
+                class="w-2 h-2 rounded-full"
+                :class="{
+                  'bg-sea animate-pulse': pyodideStatus === 'loading' || pyodideStatus === 'idle',
+                  'bg-sea': pyodideStatus === 'ready',
+                  'bg-coral': pyodideStatus === 'error',
+                }"
+              ></span>
+              <span class="text-ink/70" x-show="pyodideStatus === 'loading' || pyodideStatus === 'idle'">
+                Cargando Python en segundo plano (~6 MB primera vez, luego caché)…
+              </span>
+              <span class="text-sea font-semibold" x-show="pyodideStatus === 'ready'">
+                Python listo en el navegador (Pyodide)
+              </span>
+              <span class="text-coral font-semibold" x-show="pyodideStatus === 'error'">
+                Sin conexión al motor Python
+              </span>
+            </div>
+
+            <button
+              x-show="pyodideStatus === 'error'"
+              type="button"
+              @click="retryPyodideLoad()"
+              class="text-sea font-semibold underline cursor-pointer shrink-0"
+            >
+              Reintentar
+            </button>
+          </div>
+
+          <!-- PANTALLA DE JUEGO DEL MINI-NIVEL · espina vertical estilo Coddy -->
+          <section x-show="levelScreen === 'play'" class="challenge-panel space-y-4">
+
+            <!-- Migas + navegación + estrellas -->
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                @click="goToMap()"
+                class="w-9 h-9 rounded-xl bg-sand-card border border-sea/12 flex items-center justify-center text-sea shrink-0 cursor-pointer hover:bg-sea/8 transition"
+                aria-label="Volver al mapa"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <div class="flex-1 min-w-0 flex items-center gap-1.5">
+                <span class="text-[13px] text-ink/55 whitespace-nowrap" x-text="currentLevelCode()"></span>
+                <i data-lucide="chevron-right" class="w-3 h-3 text-ink/30 shrink-0"></i>
+                <span class="text-[13px] font-semibold text-ink truncate" x-text="currentChallenge().shortLabel + ' · Reto ' + (currentIndex + 1) + ' de ' + challenges.length"></span>
+              </div>
+              <span
+                class="inline-flex items-center gap-1 shrink-0 text-[13px] font-semibold px-2.5 py-1 rounded-full border tabular-nums"
+                :class="isChallengeDone(currentChallenge().id) ? 'bg-coral/15 border-coral/35 text-ink' : 'bg-sand-card border-sea/15 text-ink/75'"
+              >
+                <i x-show="isChallengeDone(currentChallenge().id)" data-lucide="star" class="w-3 h-3 fill-coral text-coral"></i>
+                <span x-text="earnedStarsCount() + ' / ' + totalRules()"></span>
+              </span>
+            </div>
+
+            <!-- Tarjeta del reto: título y contexto -->
+            <div class="rounded-3xl bg-sand-card border border-sea/14 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                <span
+                  class="text-[12px] font-bold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full"
+                  :class="currentChallenge().isBoss ? 'bg-coral text-sand' : 'bg-sea text-sand'"
+                  x-text="currentChallenge().tag"
+                ></span>
+                <span
+                  x-show="isChallengeDone(currentChallenge().id)"
+                  class="inline-flex items-center gap-1 text-[12px] font-semibold text-sea bg-sea/10 px-2.5 py-0.5 rounded-full"
+                >
+                  <i data-lucide="check" class="w-3 h-3"></i> Superado ★
+                </span>
+              </div>
+              <h2 class="font-display text-[26px] font-bold text-ink leading-[1.12] tracking-tight" x-text="currentChallenge().title"></h2>
+              <p class="text-[15px] text-ink/75 mt-1.5 leading-relaxed" x-html="formatInlineCode(currentChallenge().context)"></p>
+            </div>
+
+            <!-- 🟢 LA IDEA -->
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-[12px] font-bold uppercase tracking-[0.12em] text-sea">🟢 La idea</span>
+                <span class="flex-1 h-px bg-sea/12"></span>
+                <button type="button" @click="showIdea = !showIdea" :aria-expanded="showIdea" aria-label="Expandir o contraer La idea" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-sea/10 text-sea hover:bg-sea/16 transition cursor-pointer shrink-0"><i data-lucide="chevron-up" class="w-4 h-4" x-show="showIdea"></i><i data-lucide="chevron-down" class="w-4 h-4" x-show="!showIdea"></i></button>
+              </div>
+              <div x-show="showIdea" x-transition>
+              <p class="text-[15px] text-ink/85 leading-relaxed" x-html="formatLessonText(currentChallenge().lesson.idea)"></p>
+              <button
+                type="button"
+                x-show="hasAudio(currentChallenge().id + '-idea')"
+                @click="playChunk(currentChallenge().id + '-idea')"
+                class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold px-3 py-1.5 rounded-full bg-sea/10 text-sea hover:bg-sea/16 transition cursor-pointer"
+              >
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>Escuchar la idea</span>
+              </button>
+              </div>
+            </div>
+
+            <!-- 🔍 CÓDIGO PASO A PASO -->
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-[12px] font-bold uppercase tracking-[0.12em] text-sea">🔍 Código paso a paso</span>
+                <span class="flex-1 h-px bg-sea/12"></span>
+              </div>
+              <div class="code-block rounded-3xl overflow-hidden bg-code-bg border border-sea-dark/50 shadow-[0_14px_34px_-16px_rgba(13,31,34,0.65)]">
+                <div class="bg-code-bar px-4 py-2.5 flex items-center justify-between border-b border-white/8">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-coral/90"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-300/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-teal-300/80"></span>
+                    <span class="font-mono text-[13px] text-[#9FC3C6] ml-1" x-text="currentChallenge().id.replace('-', '_') + '.py'"></span>
+                  </div>
+                  <span class="text-[12px] font-semibold uppercase tracking-[0.12em] text-teal-200/80">Paso 1 · Lee</span>
+                </div>
+                <div class="p-3 sm:p-4">
+                  <template x-for="(step, i) in (currentChallenge().lesson.walkthrough || [])" :key="'wt-' + i">
+                    <div class="flex gap-3 py-1.5">
+                      <span
+                        class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-sea/20 text-[#7EE7DC] text-[12px] font-bold flex items-center justify-center tabular-nums"
+                        x-text="i + 1"
+                      ></span>
+                      <div class="min-w-0 flex-1">
+                        <code
+                          class="block font-mono text-[14px] text-[#EAF6F3] whitespace-pre-wrap break-words leading-relaxed"
+                          x-text="step.line"
+                        ></code>
+                        <ul class="mt-1 space-y-0.5">
+                          <template x-for="(note, j) in step.notes" :key="'wt-n-' + i + '-' + j">
+                            <li
+                              class="text-[13px] text-[#9FC3C6] leading-snug pl-3 break-words relative before:content-['•'] before:absolute before:left-0 before:text-coral before:font-bold"
+                              x-html="formatLessonText('• ' + note)"
+                            ></li>
+                          </template>
+                        </ul>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+
+              <!-- Bandeja de valores: qué cambia en cada vuelta -->
+              <div class="grid grid-cols-3 gap-1.5 mt-2">
+                <template x-for="f in currentChallenge().lesson.frames" :key="'frame-' + f.label">
+                  <div class="rounded-xl bg-sand border border-sea/12 px-2 py-1.5 min-w-0">
+                    <p class="text-[11px] uppercase tracking-wide text-ink/55 truncate" x-text="f.label"></p>
+                    <p class="font-mono text-[12px] text-sea font-semibold truncate" x-text="f.value" :title="f.value"></p>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <!-- 💡 EJEMPLO TEMPORAL -->
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-[12px] font-bold uppercase tracking-[0.12em] text-sea">💡 Ejemplo temporal</span>
+                <span class="text-[12px] text-ink/50 font-medium normal-case tracking-normal">· practica sin cambiar el reto</span>
+                <span class="flex-1 h-px bg-sea/12"></span>
+              </div>
+              <div class="code-block rounded-3xl overflow-hidden bg-code-bg border border-sea/25">
+                <div class="bg-code-bar px-4 py-2 flex items-center justify-between border-b border-white/8">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-coral/90"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-300/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-teal-300/80"></span>
+                    <span class="font-mono text-[13px] text-[#9FC3C6] ml-1">ejemplo.py</span>
+                  </div>
+                  <span class="text-[12px] font-semibold uppercase tracking-[0.12em] text-teal-200/80">Pruébalo tú mismo</span>
+                </div>
+                <div class="p-3 sm:p-4">
+                  <pre
+                    class="font-mono text-[14px] text-[#EAF6F3] whitespace-pre-wrap break-words leading-relaxed"
+                    x-text="currentChallenge().lesson.tempExample.code"
+                  ></pre>
+                  <template x-for="(note, j) in (currentChallenge().lesson.tempExample.notes || [])" :key="'te-' + j">
+                    <p
+                      class="text-[13px] text-[#9FC3C6] leading-relaxed break-words mt-1.5 pl-3 relative before:content-['•'] before:absolute before:left-0 before:text-coral before:font-bold"
+                      x-html="formatLessonText('• ' + note)"
+                    ></p>
+                  </template>
+                  <details class="group rounded-xl bg-white/5 border border-white/10 px-3 py-2 mt-2.5">
+                    <summary class="cursor-pointer list-none flex items-start justify-between gap-2">
+                      <span class="min-w-0 text-[13px] font-semibold text-[#7EE7DC]" x-html="'✅ Comprobad: ' + formatLessonText(currentChallenge().lesson.tempExample.question)"></span>
+                      <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-[#7EA6AC] transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <p class="mt-1.5 text-[13px] text-[#9FC3C6] leading-relaxed" x-html="formatLessonText(currentChallenge().lesson.tempExample.answer)"></p>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <!-- Por qué importa (plegable, ya no estorba) -->
+            <details class="group rounded-2xl bg-sand-card border border-sea/14 px-3.5 py-2.5">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+                <span class="text-[13px] font-semibold text-sea">Por qué importa y ojo con eso</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-ink/45 transition-transform group-open:rotate-180"></i>
+              </summary>
+              <p class="mt-2 text-[13px] text-ink/75 leading-relaxed" x-html="formatLessonText(currentChallenge().lesson.why)"></p>
+              <p class="mt-1.5 text-[13px] text-ink/75 leading-relaxed" x-html="formatLessonText(currentChallenge().lesson.pitfall)"></p>
+            </details>
+
+            <!-- 🎯 APOSTA TU RESPUESTA -->
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-[12px] font-bold uppercase tracking-[0.12em] text-coral">🎯 Aposta tu respuesta</span>
+                <span class="text-[12px] text-ink/50 font-medium normal-case tracking-normal">· repetir no castiga</span>
+                <span class="flex-1 h-px bg-sea/12"></span>
+                <button type="button" @click="showBet = !showBet" :aria-expanded="showBet" aria-label="Expandir o contraer Aposta tu respuesta" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-coral/10 text-coral hover:bg-coral/16 transition cursor-pointer shrink-0"><i data-lucide="chevron-up" class="w-4 h-4" x-show="showBet"></i><i data-lucide="chevron-down" class="w-4 h-4" x-show="!showBet"></i></button>
+              </div>
+              <div x-show="showBet" x-transition>
+
+              <p class="text-[15px] font-medium text-ink mb-2.5" x-html="formatInlineCode(currentChallenge().prompt)"></p>
+
+              <div class="space-y-2">
+                <template x-for="opt in currentChallenge().options" :key="currentChallenge().id + '-' + opt.id">
+                  <button
+                    type="button"
+                    :data-option-id="opt.id"
+                    @click="selectOption(opt.id)"
+                    class="w-full text-left rounded-2xl border-2 px-3.5 py-3 transition flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99]"
+                    :class="selectedOptionId === opt.id
+                      ? 'bg-sea/10 border-sea shadow-xs'
+                      : 'bg-sand-card border-sea/12 hover:border-sea/35'"
+                  >
+                    <div class="min-w-0">
+                      <code class="font-mono text-[15px] font-semibold text-ink block" x-text="opt.code"></code>
+                      <span class="text-[13px] text-ink/65 block mt-0.5" x-text="opt.note"></span>
+                    </div>
+                    <span
+                      class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition"
+                      :class="selectedOptionId === opt.id ? 'border-sea bg-sea text-sand' : 'border-sea/25 bg-sand'"
+                    >
+                      <i x-show="selectedOptionId === opt.id" data-lucide="check" class="w-3 h-3"></i>
+                    </span>
+                  </button>
+                </template>
+              </div>
+
+              <!-- UNA sola acción primaria -->
+              <button
+                type="button"
+                @click="verifyBet()"
+                :disabled="!selectedOptionId || isRunning || lastRun?.matched === true"
+                class="w-full mt-3 py-3.5 px-5 rounded-2xl font-semibold text-[15px] flex items-center justify-center gap-2 transition shadow-sm cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed active:scale-[0.98]"
+                :class="selectedOptionId && !lastRun?.matched ? 'bg-coral text-sand hover:brightness-95' : 'bg-sand-deep text-ink/55'"
+              >
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span x-text="isRunning ? (pyodideStatus === 'ready' ? 'Ejecutando Python…' : 'Preparando Python (~6 MB)…') : (lastRun?.matched ? 'Verificado con Python' : 'Verificar con Python real')"></span>
+              </button>
+
+              <!-- Resultado real, PEGADO aquí (sin ventana flotante) -->
+              <div
+                x-show="lastRun"
+                x-transition
+                class="mt-3 rounded-3xl border-2 overflow-hidden"
+                :class="lastRun?.matched ? 'border-sea bg-code-bg' : 'border-coral/60 bg-code-bg'"
+              >
+                <div
+                  class="flex items-center gap-2 px-4 py-2.5 border-b border-white/8"
+                  :class="lastRun?.matched ? 'bg-sea/90 text-sand' : 'bg-coral/90 text-sand'"
+                >
+                  <i :data-lucide="lastRun?.matched ? 'check-circle-2' : 'shield-alert'" class="w-4 h-4"></i>
+                  <span class="text-[12px] font-bold uppercase tracking-[0.1em]" x-text="lastRun?.matched ? 'Salida real verificada' : 'Casi — la salida real dice otra cosa'"></span>
+                  <span class="ml-auto text-[11px] font-medium opacity-80" x-text="currentChallenge().outputLabel || 'Pyodide Python'"></span>
+                </div>
+                <div class="p-4 space-y-3">
+                  <p class="font-display text-lg font-bold text-[#EAF6F3] leading-snug" x-text="lastRun?.matched ? '¡Apuesta exacta! Estrella verificada' : 'Revisa lo que ejecutó Python'"></p>
+                  <template x-if="currentChallenge().outputDetail">
+                    <p class="text-[13px] leading-snug text-[#9FC3C6]" x-text="currentChallenge().outputDetail"></p>
+                  </template>
+                  <template x-if="lastRun?.stdout">
+                    <pre class="font-mono text-[14px] whitespace-pre-wrap text-[#7EE7DC]" x-text="lastRun.stdout"></pre>
+                  </template>
+                  <template x-if="lastRun?.error">
+                    <pre class="font-mono text-[14px] whitespace-pre-wrap text-[#FF9E80]" x-text="lastRun.error"></pre>
+                  </template>
+                  <p class="text-[13px] text-[#9FC3C6] leading-relaxed" x-html="lastRun?.matched ? formatInlineCode(currentChallenge().explain) : 'Tu estrella sigue intacta: lee la salida de Python, ajusta tu apuesta o pide una pista.'"></p>
+
+                  <!-- Guardia recomendada tras vencer al Boss -->
+                  <template x-if="lastRun?.matched && currentChallenge().bossFixCode">
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2">
+                      <p class="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#7EE7DC]" x-text="currentChallenge().bossFixTitle"></p>
+                      <div class="font-mono text-[13px] leading-relaxed text-[#EAF6F3] overflow-x-auto">
+                        <template x-for="fline in bossFixLines()" :key="'fix-' + fline.num">
+                          <div class="flex items-baseline gap-3 min-w-max">
+                            <span class="w-4 text-right text-[12px] text-[#7EA6AC] select-none tabular-nums" x-text="fline.num"></span>
+                            <code class="whitespace-pre" x-html="fline.html"></code>
+                          </div>
+                        </template>
+                      </div>
+                    </div>
+                  </template>
+
+                  <template x-if="lastRun?.matched">
+                    <button
+                      type="button"
+                      @click="goNextChallenge()"
+                      class="w-full py-3 px-4 rounded-2xl bg-sea text-sand font-semibold text-[15px] flex items-center justify-center gap-2 hover:bg-sea-dark active:scale-[0.98] transition cursor-pointer"
+                    >
+                      <span x-text="currentIndex < challenges.length - 1 ? 'Siguiente reto' : 'Reclamar estrella de ' + currentLevelCode()"></span>
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                  </template>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <!-- ✅ Comprobad + práctica: disponibles pero sin estorbar -->
+            <div class="space-y-2.5">
+              <details class="group rounded-2xl bg-sand-card border border-sea/14 px-3.5 py-2.5">
+                <summary class="cursor-pointer list-none flex items-start justify-between gap-2">
+                  <span class="min-w-0 text-[13px] font-semibold text-sea" x-html="'✅ Comprobad: ' + formatLessonText(currentChallenge().lesson.check.prompt)"></span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-ink/45 transition-transform group-open:rotate-180"></i>
+                </summary>
+  
+              <button
+                type="button"
+                x-show="hasAudio(currentChallenge().id + '-check')"
+                @click="playChunk(currentChallenge().id + '-check')"
+                class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold px-3 py-1.5 rounded-full bg-sea/10 text-sea hover:bg-sea/16 transition cursor-pointer"
+              >
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>Escuchar la pregunta</span>
+              </button>
+              <p class="mt-2 text-[13px] text-ink/75 leading-relaxed" x-html="'Respuesta: ' + formatLessonText(currentChallenge().lesson.check.options.find(o => o.id === currentChallenge().lesson.check.correctId).text) + '. ' + formatLessonText(currentChallenge().lesson.check.right)"></p>
+              </details>
+
+              <details class="group rounded-2xl bg-sand-card border border-sea/14 px-3.5 py-2.5">
+                <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
+                  <span class="text-[13px] font-semibold text-sea">Mini-ejercicios de práctica</span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-ink/45 transition-transform group-open:rotate-180"></i>
+                </summary>
+                <div class="mt-2.5 space-y-2.5">
+                  <template x-for="(ex, i) in (currentChallenge().lesson.practice || [])" :key="'practice-list-' + i">
+                    <div class="rounded-xl bg-sand border border-sea/12 p-3">
+                      <pre class="font-mono text-[13px] text-ink whitespace-pre-wrap break-words leading-relaxed" x-text="ex.code"></pre>
+                      <p class="text-[13px] font-medium text-ink mt-1.5" x-text="ex.prompt"></p>
+                      <div class="mt-1.5 space-y-1">
+                        <template x-for="opt in ex.options" :key="'pl-' + i + '-' + opt.id">
+                          <p class="text-[13px] leading-snug" :class="opt.id === ex.correctId ? 'text-sea font-semibold' : 'text-ink/65'">
+                            <span x-text="opt.id + '. ' + opt.text"></span>
+                            <span x-show="opt.id === ex.correctId" class="text-sea">✓</span>
+                          </p>
+                        </template>
+                      </div>
+                      <p class="text-[12px] text-ink/60 mt-1" x-text="ex.feedback"></p>
+                    </div>
+                  </template>
+                </div>
+              </details>
+            </div>
+
+            <!-- Refuerzo: mas pruebas del mismo reto (sin estrella) -->
+            <div class="rounded-3xl bg-sand-card border border-sea/14 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="repeat" class="w-4 h-4 text-coral"></i>
+                  <span class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink/75">Refuerzo · mismo reto, otro dato</span>
+                </div>
+                <span class="text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-sea/10 text-sea">Sin estrella</span>
+              </div>
+              <p class="text-[13px] text-ink/60 leading-relaxed">Responde otra variante del mismo concepto para afianzar la regla. No gana ni pierde estrellas: es solo practicar.</p>
+              <template x-if="variantPractice()">
+                <div class="space-y-2.5">
+                  <pre class="font-mono text-[13px] text-ink whitespace-pre-wrap break-words leading-relaxed bg-sand border border-sea/12 rounded-xl p-3" x-text="variantPractice().code"></pre>
+                  <p class="text-[13px] font-medium text-ink" x-text="variantPractice().prompt"></p>
+                  <div class="space-y-1.5">
+                    <template x-for="opt in variantPractice().options" :key="'ref-' + opt.id">
+                      <button type="button" @click="answerVariant(opt.id)" class="w-full text-left rounded-xl px-3 py-2 text-[13px] transition cursor-pointer border" :class="refuerzoOption === opt.id ? 'bg-sea/10 border-sea font-semibold text-sea' : 'bg-sand border-sea/15 text-ink/80 hover:border-sea/35'" x-text="opt.id + '. ' + opt.text"></button>
+                    </template>
+                  </div>
+                  <p x-show="refuerzoChecked" x-transition class="text-[13px] leading-relaxed" :class="refuerzoOption === variantPractice().correctId ? 'text-sea font-semibold' : 'text-coral font-semibold'" x-text="refuerzoOption === variantPractice().correctId ? '✓ ' + variantPractice().feedback : 'Casi. ' + variantPractice().feedback"></p>
+                </div>
+              </template>
+              <button type="button" @click="newVariant()" class="w-full py-2.5 px-3.5 rounded-2xl bg-sea text-sand text-[13px] font-semibold flex items-center justify-center gap-2 hover:bg-sea-dark transition cursor-pointer">
+                <i data-lucide="repeat" class="w-4 h-4"></i> Otra variante del mismo reto
+              </button>
+            </div>
+
+            <!-- Pie: anterior / siguiente -->
+            <div class="flex gap-2.5">
+              <button
+                type="button"
+                @click="selectMiniLevel(currentIndex - 1)"
+                :disabled="currentIndex === 0"
+                class="flex-1 py-3 rounded-2xl border border-sea/25 text-sea text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-sea/8 transition disabled:opacity-35 disabled:cursor-not-allowed"
+              >
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Anterior
+              </button>
+              <button
+                type="button"
+                @click="selectMiniLevel(currentIndex + 1)"
+                :disabled="currentIndex >= challenges.length - 1"
+                class="flex-1 py-3 rounded-2xl bg-sea text-sand text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-sea-dark transition disabled:opacity-35 disabled:cursor-not-allowed"
+              >
+                Siguiente <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </section>
+</section>
+
+          <!-- PANTALLA DE VICTORIA (Boss incluido) -->
+          <section x-show="levelScreen === 'victory'" class="challenge-panel flex-1 flex flex-col items-center text-center pt-5 space-y-5">
+            <div class="star-burst relative w-28 h-28 rounded-full bg-coral/15 border-2 border-coral/45 flex items-center justify-center shadow-[0_18px_45px_-12px_rgba(255,122,89,0.45)]">
+              <div class="w-20 h-20 rounded-full bg-coral text-sand flex items-center justify-center shadow-inner">
+                <i data-lucide="star" class="w-10 h-10 fill-sand text-sand"></i>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 max-w-[330px]">
+              <span class="inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-[0.16em] text-sea bg-sea/10 px-3 py-1 rounded-full">
+                <span x-text="currentLevelCode() + ' + Boss superados'"></span>
+              </span>
+              <h2 class="font-display text-3xl font-bold text-ink pt-1" x-text="'¡Estrella de ' + currentLevelCode() + '!'"></h2>
+              <p class="text-[15px] text-ink/75 leading-relaxed" x-html="formatLessonText(victoryText())"></p>
+            </div>
+
+            <div class="w-full rounded-3xl bg-sand-card border border-sea/14 p-5 text-left space-y-3 shadow-[0_12px_30px_-18px_rgba(14,124,134,0.2)]">
+              <div class="flex items-center justify-between pb-3 border-b border-sea/10">
+                <span class="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink/60">Retos verificados</span>
+                <span class="text-[15px] font-bold text-sea tabular-nums" x-text="earnedStarsCount() + ' / ' + challenges.length + ' ★'"></span>
+              </div>
+
+              <div class="space-y-2">
+                <template x-for="ch in challenges" :key="'vic-' + ch.id">
+                  <div class="flex items-center justify-between gap-2 text-[13px]">
+                    <span class="font-medium text-ink" x-text="ch.tag"></span>
+                    <span
+                      class="font-semibold"
+                      :class="isChallengeDone(ch.id) ? 'text-sea' : 'text-ink/45'"
+                      x-text="isChallengeDone(ch.id) ? 'Verificado ★' : 'Pendiente'"
+                    ></span>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <div class="w-full space-y-2.5 pt-1">
+              <button
+                type="button"
+                @click="goToMap()"
+                class="w-full py-3.5 px-5 rounded-2xl bg-sea text-sand font-semibold text-[15px] flex items-center justify-center gap-2 shadow-sm hover:bg-sea-dark active:scale-[0.98] transition cursor-pointer"
+              >
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>Volver al mapa con mi estrella</span>
+              </button>
+              <button
+                type="button"
+                @click="startReview()"
+                class="w-full py-3 px-4 rounded-2xl border border-sea/25 bg-sand-card text-sea font-semibold text-[15px] flex items-center justify-center gap-2 hover:bg-sea/5 active:scale-[0.98] transition cursor-pointer"
+              >
+                <i data-lucide="sparkles" class="w-4 h-4 text-coral"></i>
+                <span>Repasar lo aprendido (<span x-text="reviewQuestions().length"></span> preguntas)</span>
+              </button>
+              <button
+                type="button"
+                @click="replayFromStart()"
+                class="w-full py-2.5 px-4 rounded-2xl text-[13px] font-semibold text-sea hover:bg-sea/8 transition cursor-pointer"
+              >
+                Repasar retos del <span x-text="currentLevelCode()"></span> (sin castigo)
+              </button>
+            </div>
+          </section>
+        </main>
+
+        <!-- Repaso final: preguntas mezcladas del nivel actual, sin estrellas -->
+        <div x-show="reviewActive" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/65 backdrop-blur-sm" @click.self="closeReview()">
+          <div class="w-full max-w-[420px] rounded-3xl bg-sand-card border border-sea/15 p-5 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13px] font-bold uppercase tracking-[0.12em] text-sea">Repaso · sin estrellas</span>
+              <button
+                type="button"
+                @click="closeReview()"
+                class="w-8 h-8 rounded-full bg-sand border border-sea/15 text-sea flex items-center justify-center cursor-pointer"
+                aria-label="Cerrar repaso"
+              >
+                <i data-lucide="x-circle" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <template x-if="!reviewDone && reviewQuestion()">
+              <div class="space-y-3">
+                <p class="text-[13px] font-semibold text-ink/60" x-text="reviewQuestion().tag"></p>
+                <p class="font-display text-lg font-semibold text-ink leading-snug" x-text="reviewQuestion().prompt"></p>
+                <div class="space-y-1.5">
+                  <template x-for="opt in reviewQuestion().options" :key="'review-' + opt.id">
+                    <button
+                      type="button"
+                      @click="answerReview(opt.id)"
+                      class="w-full text-left rounded-xl px-3 py-2 text-[13px] transition cursor-pointer"
+                      :class="lessonOptionClass(reviewAnswerId, reviewQuestion().correctId, opt.id)"
+                    >
+                      <span x-text="opt.text"></span>
+                    </button>
+                  </template>
+                </div>
+                <p x-show="reviewFeedback" x-transition class="text-[13px] text-ink/75 rounded-xl bg-sand px-3 py-2 leading-relaxed" x-text="reviewFeedback"></p>
+                <button
+                  type="button"
+                  x-show="reviewAnswerId"
+                  @click="nextReview()"
+                  class="w-full py-2.5 rounded-xl bg-sea text-sand text-[13px] font-semibold hover:bg-sea-dark transition cursor-pointer"
+                >
+                  Siguiente →
+                </button>
+              </div>
+            </template>
+
+            <template x-if="reviewDone">
+              <div class="space-y-3 text-center">
+                <div class="w-14 h-14 rounded-full bg-coral/15 flex items-center justify-center mx-auto">
+                  <i data-lucide="check-circle-2" class="w-7 h-7 text-sea"></i>
+                </div>
+                <p class="font-display text-xl font-semibold text-ink">Repaso completo</p>
+                <p class="text-[13px] text-ink/70">Repite cuando quieras: las ideas se fijan con el tiempo.</p>
+                <button
+                  type="button"
+                  @click="closeReview()"
+                  class="w-full py-2.5 rounded-xl bg-sea text-sand text-[13px] font-semibold hover:bg-sea-dark transition cursor-pointer"
+                >
+                  Listo
+                </button>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+    <audio id="ed-ambience" loop preload="none" src="/audio/ambiente-rio.mp3"></audio>
+</body>
+</html>

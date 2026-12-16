@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #FFF8EC;
+  --color-sand-card: #FFFDF8;
+  --color-sand-deep: #F3E7D2;
+  --color-sea: #0E7C86;
+  --color-sea-dark: #095860;
+  --color-coral: #FF7A59;
+  --color-ink: #163034;
+  --color-code-bg: #0D1F22;
+  --color-code-bar: #12292D;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Tema oscuro ED-Dev: redefinición de tokens (los utilitarios de Tailwind leen estas variables) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-sand: #0B1F23;
+  --color-sand-card: #12292D;
+  --color-sand-deep: #1B3A40;
+  --color-sea: #35B6C3;
+  --color-sea-dark: #2A97A3;
+  --color-ink: #EAF6F3;
+  --color-code-bg: #08181B;
+  --color-code-bar: #0E2428;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(14, 124, 134, 0.05) 0%, transparent 38%),
+    radial-gradient(circle at 88% 90%, rgba(255, 122, 89, 0.06) 0%, transparent 42%);
+}
+
+/* Tokens de sintaxis legibles sobre panel oscuro costeño (#0D1F22) */
+.py-kw {
+  color: #FF9E80;
+  font-weight: 600;
+}
+
+.py-fn {
+  color: #7EE7DC;
+}
+
+.py-str {
+  color: #FFE082;
+}
+
+.py-num {
+  color: #A5F3FC;
+}
+
+.py-com {
+  color: #7AA2A8;
+  font-style: italic;
+}
+
+.py-op {
+  color: #CBD5E1;
+}
+
+@keyframes bet-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.animate-miss {
+  animation: bet-shake 0.28s ease-in-out;
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+videos/
+public/videos/
+public/raw/
+tmp-*
+*.log
+.DS_Store
