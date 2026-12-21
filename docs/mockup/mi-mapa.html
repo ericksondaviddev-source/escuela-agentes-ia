@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mi mapa · Mockup ED-Dev</title>
+<style>
+  :root{--arena:#FFF8EC;--mar:#0E7C86;--mar-soft:#D8EDEA;--coral:#FF7A59;--oro:#FFC46B;--tinta:#0D1F22;--ink:#163038}
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{background:var(--arena);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;line-height:1.35}
+  body.vista-movil{max-width:390px;margin:0 auto;box-shadow:0 0 0 1px rgba(14,124,134,.12)}
+  .topbar{background:var(--tinta);color:#EAF6F3;text-align:center;font-size:10px;font-weight:800;letter-spacing:.1em;padding:6px 10px;text-transform:uppercase}
+  .wrap{max-width:1200px;margin:0 auto;padding:18px 20px 34px}
+  .marca{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mar);border-bottom:1px solid var(--mar-soft);padding-bottom:10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:42px;margin:16px 0 12px;color:var(--tinta);letter-spacing:-.02em}
+  .regla{border:1px solid var(--mar-soft);border-left:4px solid var(--coral);border-radius:10px;background:#fffdf7;padding:9px 12px;font-size:12px;color:#3b5459}
+  .pos-label,.sec-label{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--mar);margin:18px 0 8px}
+  .posicion{border:1px solid var(--mar-soft);border-radius:12px;background:#fffdf7;padding:9px 12px;font-weight:700;font-size:12.5px}
+  .filas{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:start}
+  .fila{border:1px solid var(--mar-soft);border-radius:14px;background:#fffdf7;padding:11px 11px 13px;min-height:300px}
+  .fila.actual{border:2px solid var(--coral);background:#FFF3EA}
+  .fila .cab{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px}
+  .fila .code{font-family:Georgia,serif;font-weight:900;font-size:17px;color:#fff;background:var(--mar);border-radius:9px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+  .fila.actual .code{background:var(--coral)}
+  .fila h2{font-family:Georgia,serif;font-size:15px;line-height:1.15;margin:1px 0 0;color:var(--tinta)}
+  .fila .sub{font-size:10px;color:#6d7f80;margin-top:2px}
+  .chip{font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:3px 7px;background:var(--mar-soft);color:var(--mar);white-space:nowrap}
+  .chip.actual{background:var(--coral);color:#fff}
+  .aqui{background:#FFE6C8;color:#8a5a00;border-radius:7px;padding:5px 7px;font-size:10px;font-weight:900;margin:6px 0 8px}
+  ul.piezas{list-style:none;padding:0;margin:0}
+  ul.piezas li{display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-bottom:1px dashed #d9e4df;font-size:11.5px;color:#2c4449}
+  .box{flex:0 0 12px;height:12px;border:1.5px solid var(--mar);border-radius:3px;margin-top:2px}
+  .box.hecho{background:var(--mar);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}
+  .box.frente{background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;border-color:var(--coral)}
+  .evid{display:inline-block;font-family:ui-monospace,monospace;font-size:9px;font-weight:800;color:var(--mar);background:var(--mar-soft);border-radius:5px;padding:2px 5px;margin-top:2px}
+  .salto{border-top:1px dashed var(--mar-soft);margin-top:9px;padding-top:6px;font-size:10px;color:var(--coral);font-weight:800}
+
+  .frente{margin-top:18px;border-radius:16px;background:var(--tinta);color:#EAF6F3;padding:16px 18px;display:grid;grid-template-columns:1.5fr .7fr;gap:16px;border:2px solid var(--oro)}
+  .frente .k{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+  .frente h2{font-family:Georgia,serif;font-size:23px;margin:7px 0 6px;color:#fff}
+  .frente p{color:#bcd2ce;font-size:12px;margin:0 0 9px}
+  .frente .b{font-family:Georgia,serif;font-weight:800;font-size:15px;color:#fff;margin:10px 0 4px}
+  .frente ul{list-style:none;padding:0;margin:0}
+  .frente li{font-size:11px;padding:3px 0;color:#d7e6e3}
+  .frente .prueba{border:1px solid var(--oro);border-radius:12px;padding:11px 12px;font-size:11.5px;color:#EAF6F3}
+  .frente .prueba b{color:var(--oro)}
+
+  .capas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .capa{border:1px solid var(--mar-soft);border-radius:13px;background:#fffdf7;padding:12px}
+  .capa h3{font-family:Georgia,serif;font-size:15px;color:var(--mar);margin:0 0 4px}
+  .capa .sub{font-size:10px;color:#6d7f80;margin-bottom:7px}
+  .capa ul{list-style:none;padding:0;margin:0}
+  .capa li{font-size:11px;padding:3px 0;color:#2c4449;display:flex;gap:6px}
+  footer{margin-top:16px;border-top:1px solid var(--mar-soft);padding-top:10px;font-size:10px;color:#6d7f80;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  footer b{color:var(--mar)}
+
+  @media (max-width:700px){
+    .wrap{padding:14px 13px 26px} h1{font-size:32px}
+    .filas{display:flex;flex-direction:column;gap:9px}
+    .fila{min-height:0}
+    .frente{grid-template-columns:1fr}
+    .capas{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">Mockup · panel de ejemplo, no conectado · datos de ejemplo dentro del mockup · sin tocar la app real</div>
+<div class="wrap">
+  <div class="marca"><span>ED-DEV · Programación</span><span>Mockup · esperando aprobación visual</span></div>
+  <h1>Mi mapa</h1>
+  <div class="regla">Regla de dominio: sin ayuda, sin copiar, puede enseñarlo; se marca tras 2 pruebas en días distintos.</div>
+
+  <div class="pos-label">Tu posición y las cinco filas</div>
+  <div class="posicion" id="posicion"></div>
+
+  <div class="filas" id="filas"></div>
+
+  <section class="frente">
+    <div>
+      <div class="k">Pieza del frente</div>
+      <h2 id="frente-titulo"></h2>
+      <p id="frente-desc"></p>
+      <div class="b">La siguiente en la fila</div>
+      <div id="frente-siguiente"></div>
+    </div>
+    <div class="prueba">
+      <div class="k">Su prueba</div>
+      <div id="frente-prueba"></div>
+    </div>
+  </section>
+
+  <div class="pos-label">Capas transversales · visibles, sin marcar dominadas</div>
+  <div class="capas" id="capas"></div>
+
+  <footer>
+    <span>Base congelada: <b>13 niveles</b> · <b>52 retos verificados</b> · <b>63 videos locales</b></span>
+    <span>Mockup visual · nada publicado</span>
+  </footer>
+</div>
+
+<script type="application/json" id="estado-mapa">
+{
+  "posicion": "Peldaño 1 en proceso avanzado · Peldaño 2 casi cerrado (falta cobrar y primera venta)",
+  "peldaños": [
+    {
+      "codigo":"P1", "titulo":"Python que dominas", "estado":"en proceso avanzado",
+      "piezas":[
+        "Variables, tipos, operaciones",
+        "Condicionales y ciclos (if, for, while)",
+        "Listas, diccionarios, filas/colas",
+        "Funciones propias con parámetros y retorno",
+        "Leer/escribir archivos y JSON",
+        "Manejar errores sin que el script muera",
+        "Script útil real: automatizar algo de tu vida"
+      ]
+    },
+    {
+      "codigo":"P2", "titulo":"Web que se vende", "estado":"casi cerrado", "actual":true,
+      "aqui":"TU ESTÁS AQUÍ · P2 CASI CERRADO",
+      "piezas":[
+        "HTML/CSS: página elegante responsive (estándar ED-Dev)",
+        "JavaScript: botones, formularios, datos en pantalla",
+        "Contenido desde JSON (biblioteca como fuente)",
+        {"texto":"Publicar y verificar en vivo (Vercel)","hecho":true,"evidencia":"única pieza con evidencia marcada: 256 despliegues"},
+        {"texto":"Cobrar: enlace de pago / Binance / Pago Móvil verificado","frente":true},
+        "Primera webapp vendida"
+      ],
+      "salto":"Siguiente: Primera webapp vendida"
+    },
+    {
+      "codigo":"P3", "titulo":"Agentes e IA aplicada", "estado":"",
+      "piezas":[
+        "Consumir una API y manejar su respuesta",
+        "Bot que responde solo desde tu biblioteca JSON",
+        "Automatización para un negocio real (n8n o script)",
+        "Chatbot WhatsApp oficial funcionando",
+        "Primer cliente pagando por automatización"
+      ]
+    },
+    {
+      "codigo":"P4", "titulo":"Datos e IA profunda", "estado":"",
+      "piezas":[
+        "Limpiar y explorar datos (Kaggle)",
+        "Entrenar un modelo pequeño y medirlo",
+        "Visión por computadora básica",
+        "Proyecto publicado con resultados"
+      ]
+    },
+    {
+      "codigo":"P5", "titulo":"Mundo físico (robots y máquinas)", "estado":"",
+      "piezas":[
+        "Microcontrolador: leer sensor, mover motor",
+        "Impresión 3D: diseñar e imprimir una pieza útil",
+        "Máquina simple que resuelve algo real",
+        "UNETI: puente formal de ingeniería"
+      ]
+    }
+  ],
+  "frente": {
+    "titulo":"Cobrar",
+    "desc":"Pieza del frente destacada.",
+    "prueba":"enlace de pago / Binance / Pago Móvil verificado",
+    "siguiente":"Primera webapp vendida"
+  },
+  "capas": [
+    {"titulo":"Fundamentos","nota":"en chunks con mini-proyecto","piezas":[
+      "estructuras de datos (lista, pila, cola, diccionario, árbol)",
+      "algoritmos (buscar, ordenar, recorrer)",
+      "patrones de diseño (separar datos/vista/lógica)",
+      "matemáticas aplicadas",
+      "mecánica",
+      "electricidad básica"
+    ]},
+    {"titulo":"Trabajar asistido por IA","piezas":[
+      "especificar → preguntar y congelar spec → dirigir agentes por piezas atómicas → verificar con evidencia → iterar sin regenerar → documentar simple → publicar y medir. Siempre con la tecnología más nueva"
+    ]},
+    {"titulo":"Crear mundos","piezas":[
+      "apps/PWA",
+      "juegos 2D",
+      "Three.js (un momento WebGL, apagado en hardware débil)",
+      "Blender",
+      "Godot",
+      "simuladores",
+      "cierre: juego publicado o vendido"
+    ]}
+  ]
+}
+</script>
+<script>
+  const e = JSON.parse(document.getElementById('estado-mapa').textContent);
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  document.getElementById('posicion').textContent = e.posicion;
+
+  document.getElementById('filas').innerHTML = e.peldaños.map(p => `
+    <article class="fila ${p.actual ? 'actual' : ''}">
+      <div class="cab">
+        <span class="code">${esc(p.codigo)}</span>
+        <div><h2>${esc(p.titulo)}</h2>${p.estado ? `<div class="chip ${p.actual ? 'actual' : ''}">${esc(p.estado)}</div>` : ''}</div>
+      </div>
+      ${p.aqui ? `<div class="aqui">${esc(p.aqui)}</div>` : ''}
+      <ul class="piezas">${p.piezas.map(pz => {
+        const o = typeof pz === 'string' ? {texto:pz} : pz;
+        const box = o.hecho ? '<span class="box hecho">✓</span>' : (o.frente ? '<span class="box frente">→</span>' : '<span class="box"></span>');
+        return `<li>${box}<span>${esc(o.texto)}${o.evidencia ? `<br><span class="evid">${esc(o.evidencia)}</span>` : ''}</span></li>`;
+      }).join('')}</ul>
+      ${p.salto ? `<div class="salto">→ ${esc(p.salto)}</div>` : ''}
+    </article>`).join('');
+
+  document.getElementById('frente-titulo').textContent = e.frente.titulo;
+  document.getElementById('frente-desc').textContent = e.frente.desc;
+  document.getElementById('frente-siguiente').textContent = e.frente.siguiente;
+  document.getElementById('frente-prueba').innerHTML = `<b>${esc(e.frente.prueba)}</b>`;
+
+  document.getElementById('capas').innerHTML = e.capas.map(c => `
+    <div class="capa"><h3>${esc(c.titulo)}</h3>${c.nota ? "<div class=\"sub\">"+esc(c.nota)+"</div>" : ""}<ul>${c.piezas.map(p=>`<li><span class="box"></span><span>${esc(p)}</span></li>`).join('')}</ul></div>`).join('');
+
+  if (location.search.includes('vista=movil')) document.body.classList.add('vista-movil');
+</script>
+</body>
+</html>

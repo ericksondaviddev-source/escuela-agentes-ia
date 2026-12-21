@@ -1,4 +1,5 @@
 import './styles/main.css';
+import './styles/mi-mapa.css';
 import Alpine from 'alpinejs';
 import gsap from 'gsap';
 import Lenis from 'lenis';
@@ -61,6 +62,7 @@ import { LEVEL_11_CHALLENGES } from './data/level11Data.js';
 import { LEVEL_12_CHALLENGES } from './data/level12Data.js';
 import { AGENTE_2027 } from './data/diccionario2027.js';
 import { VIDEOS_EXTERNOS, YOUTUBE_CURSO } from './data/videosExternos.js';
+import { MI_MAPA } from './data/miMapaData.js';
 
 // Niveles jugables: id de nivel → lista de retos.
 const LEVELS = {
@@ -126,6 +128,7 @@ Alpine.data('escuelaAgentesApp', () => ({
   view: 'map', // 'map' | 'level'
   levelScreen: 'play', // 'play' | 'victory'
   mapLevels: MAP_LEVELS,
+  miMapa: MI_MAPA, // Mi mapa: estados reales en JSON editable
   agente2027: AGENTE_2027, // Diccionario 2027: grupos por nivel (dato editable)
   diccOpen: false, // el diccionario arranca cerrado
   diccTerm: null, // término abierto en la hoja de detalle
@@ -533,6 +536,19 @@ Alpine.data('escuelaAgentesApp', () => ({
       if (this.levelScreen === 'play') this.setupLessonAnimation();
       if (this.levelScreen === 'victory') this.animateStarBurst();
     });
+  },
+
+  goToMiMapa() {
+    audioEngine.playTap();
+    this.stopLessonAnimation();
+    this.view = 'ruta';
+    this.scrollTop();
+    this.$nextTick(() => renderIcons());
+  },
+
+  abrirNivelDesdeRuta(levelId) {
+    audioEngine.playTap();
+    this.enterLevel(levelId);
   },
 
   goToMap() {

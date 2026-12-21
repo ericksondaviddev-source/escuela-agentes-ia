@@ -32,7 +32,7 @@
         <!-- Top Bar persistente -->
         <header class="sticky top-0 z-30 backdrop-blur-md bg-sand/92 border-b border-sea/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
-            <template x-if="view === 'level'">
+            <template x-if="view !== 'map'">
               <button
                 type="button"
                 @click="goToMap()"
@@ -54,12 +54,21 @@
               </p>
               <h1
                 class="font-display text-[19px] font-semibold text-ink truncate leading-tight mt-0.5"
-                x-text="view === 'map' ? 'Ruta del Ingeniero' : currentLevelCode() + ' · ' + currentLevel().title"
+                x-text="view === 'map' ? 'Ruta del Ingeniero' : view === 'ruta' ? 'Mi mapa' : currentLevelCode() + ' · ' + currentLevel().title"
               ></h1>
             </div>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              x-show="view !== 'ruta'"
+              @click="goToMiMapa()"
+              class="inline-flex items-center gap-1.5 rounded-full bg-sand-card border border-sea/15 px-2.5 py-1.5 text-[12px] font-semibold text-sea hover:bg-sea/5 active:scale-95 transition cursor-pointer"
+              aria-label="Abrir Mi mapa"
+            >
+              <i data-lucide="map" class="w-3.5 h-3.5"></i><span>Mi mapa</span>
+            </button>
             <!-- Progreso de estrellas de los niveles jugados -->
             <div
               class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[13px] font-semibold border tabular-nums transition-all"
@@ -866,6 +875,96 @@
               <span>Reiniciar progreso</span>
             </button>
           </footer>
+        </main>
+
+        <!-- VISTA MI MAPA · conectada al JSON real, sobre el mockup aprobado -->
+        <main x-show="view === 'ruta'" x-cloak class="mi-mapa flex-1">
+          <div class="mm-topbar">Mi mapa · estados en JSON editable · conectado a los niveles existentes</div>
+          <div class="mm-wrap">
+            <div class="mm-marca"><span>ED-DEV · Programación</span><span>Vista real · no es mockup</span></div>
+            <h1 class="mm-title">Mi mapa</h1>
+            <div class="mm-regla" x-text="miMapa.regla"></div>
+
+            <div class="mm-label">Tu posición y las cinco filas</div>
+            <div class="mm-posicion" x-text="miMapa.posicion"></div>
+
+            <div class="mm-filas">
+              <template x-for="p in miMapa.peldaños" :key="p.codigo">
+                <article class="mm-fila" :class="p.actual ? 'mm-actual' : ''">
+                  <div class="mm-cab">
+                    <span class="mm-code" x-text="p.codigo"></span>
+                    <div>
+                      <h2 x-text="p.titulo"></h2>
+                      <template x-if="p.estado"><span class="mm-chip" :class="p.actual ? 'mm-actual' : ''" x-text="p.estado"></span></template>
+                    </div>
+                  </div>
+                  <template x-if="p.aqui"><div class="mm-aqui" x-text="p.aqui"></div></template>
+                  <ul class="mm-piezas">
+                    <template x-for="(pz, i) in p.piezas" :key="p.codigo + '-' + i">
+                      <li>
+                        <template x-if="pz.hecho"><span class="mm-box mm-hecho">✓</span></template>
+                        <template x-if="!pz.hecho && pz.frente">
+                          <span class="mm-box mm-frente" aria-label="Cobrar">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 1 0 0 5M12 7v10"/></svg>
+                          </span>
+                        </template>
+                        <template x-if="!pz.hecho && !pz.frente"><span class="mm-box"></span></template>
+                        <span>
+                          <span x-text="pz.texto"></span>
+                          <template x-if="pz.evidencia"><span><br /><span class="mm-evid" x-text="pz.evidencia"></span></span></template>
+                        </span>
+                      </li>
+                    </template>
+                  </ul>
+                  <template x-if="p.salto"><div class="mm-salto" x-text="'→ ' + p.salto"></div></template>
+                  <div class="mm-niveles">
+                    <template x-for="lvl in p.niveles" :key="lvl">
+                      <button type="button" class="mm-nivel" @click="abrirNivelDesdeRuta(lvl)" :aria-label="'Abrir nivel ' + lvl.toUpperCase()" x-text="lvl.toUpperCase()"></button>
+                    </template>
+                  </div>
+                </article>
+              </template>
+            </div>
+
+            <section class="mm-frente">
+              <div>
+                <div class="mm-k">Pieza del frente</div>
+                <h2>
+                  <span class="mm-moneda" aria-label="Cobrar">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 1 0 0 5M12 7v10"/></svg>
+                  </span>
+                  <span x-text="miMapa.frente.titulo"></span>
+                </h2>
+                <p x-text="miMapa.frente.desc"></p>
+                <div class="mm-b">La siguiente en la fila</div>
+                <div x-text="miMapa.frente.siguiente"></div>
+              </div>
+              <div class="mm-prueba">
+                <div class="mm-k">Su prueba</div>
+                <b x-text="miMapa.frente.prueba"></b>
+              </div>
+            </section>
+
+            <div class="mm-label">Capas transversales · visibles, sin marcar dominadas</div>
+            <div class="mm-capas">
+              <template x-for="c in miMapa.capas" :key="c.titulo">
+                <div class="mm-capa">
+                  <h3 x-text="c.titulo"></h3>
+                  <template x-if="c.nota"><div class="mm-sub" x-text="c.nota"></div></template>
+                  <ul>
+                    <template x-for="(pz, i) in c.piezas" :key="c.titulo + '-' + i">
+                      <li><span class="mm-box"></span><span x-text="pz"></span></li>
+                    </template>
+                  </ul>
+                </div>
+              </template>
+            </div>
+
+            <footer class="mm-foot">
+              <span>Base congelada: <b>13 niveles</b> · <b>52 retos verificados</b> · <b>63 videos locales</b></span>
+              <button type="button" class="mm-nivel" @click="goToMap()">Volver a la ruta →</button>
+            </footer>
+          </div>
         </main>
 
         <!-- VISTA 2: NIVEL 1 JUGABLE -->

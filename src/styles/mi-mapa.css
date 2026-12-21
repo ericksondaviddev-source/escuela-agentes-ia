@@ -1,0 +1,52 @@
+/* Mi mapa · estilos del mockup aprobado (iterados, con prefijo mm-) */
+.mi-mapa{background:var(--color-sand);color:var(--color-ink);font-size:13px;line-height:1.35}
+.mi-mapa .mm-topbar{background:var(--color-code-bg);color:#EAF6F3;text-align:center;font-size:10px;font-weight:800;letter-spacing:.1em;padding:6px 10px;text-transform:uppercase}
+.mi-mapa .mm-wrap{max-width:1200px;margin:0 auto;padding:18px 20px 34px}
+.mi-mapa .mm-marca{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--color-sea);border-bottom:1px solid color-mix(in srgb,var(--color-sea) 15%,transparent);padding-bottom:10px}
+.mi-mapa h1.mm-title{font-family:var(--font-display);font-weight:900;font-size:42px;margin:16px 0 12px;color:var(--color-ink);letter-spacing:-.02em}
+.mi-mapa .mm-regla{border:1px solid color-mix(in srgb,var(--color-sea) 18%,transparent);border-left:4px solid var(--color-coral);border-radius:10px;background:var(--color-sand-card);padding:9px 12px;font-size:12px;color:#3b5459}
+.mi-mapa .mm-label{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--color-sea);margin:18px 0 8px}
+.mi-mapa .mm-posicion{border:1px solid color-mix(in srgb,var(--color-sea) 18%,transparent);border-radius:12px;background:var(--color-sand-card);padding:9px 12px;font-weight:700;font-size:12.5px}
+.mi-mapa .mm-filas{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:start}
+.mi-mapa .mm-fila{border:1px solid color-mix(in srgb,var(--color-sea) 18%,transparent);border-radius:14px;background:var(--color-sand-card);padding:11px;min-height:300px}
+.mi-mapa .mm-fila.mm-actual{border:2px solid var(--color-coral);background:#FFF3EA}
+.mi-mapa .mm-cab{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px}
+.mi-mapa .mm-code{font-family:var(--font-display);font-weight:900;font-size:17px;color:#fff;background:var(--color-sea);border-radius:9px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.mi-mapa .mm-actual .mm-code{background:var(--color-coral)}
+.mi-mapa .mm-fila h2{font-family:var(--font-display);font-size:15px;line-height:1.15;margin:1px 0 0;color:var(--color-ink)}
+.mi-mapa .mm-chip{font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:3px 7px;background:color-mix(in srgb,var(--color-sea) 12%,transparent);color:var(--color-sea);white-space:nowrap}
+.mi-mapa .mm-chip.mm-actual{background:var(--color-coral);color:#fff}
+.mi-mapa .mm-aqui{background:#FFE6C8;color:#8a5a00;border-radius:7px;padding:5px 7px;font-size:10px;font-weight:900;margin:6px 0 8px}
+.mi-mapa ul.mm-piezas{list-style:none;padding:0;margin:0}
+.mi-mapa ul.mm-piezas li{display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-bottom:1px dashed color-mix(in srgb,var(--color-sea) 12%,transparent);font-size:11.5px;color:#2c4449}
+.mi-mapa .mm-box{flex:0 0 12px;height:12px;border:1.5px solid var(--color-sea);border-radius:3px;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}
+.mi-mapa .mm-box.mm-hecho{background:var(--color-sea);color:#fff}
+.mi-mapa .mm-box.mm-frente{background:var(--color-coral);border-color:var(--color-coral);color:#fff}
+.mi-mapa .mm-evid{display:inline-block;font-family:var(--font-mono);font-size:9px;font-weight:800;color:var(--color-sea);background:color-mix(in srgb,var(--color-sea) 12%,transparent);border-radius:5px;padding:2px 5px;margin-top:2px}
+.mi-mapa .mm-salto{border-top:1px dashed color-mix(in srgb,var(--color-sea) 18%,transparent);margin-top:9px;padding-top:6px;font-size:10px;color:var(--color-coral);font-weight:800}
+.mi-mapa .mm-niveles{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.mi-mapa .mm-nivel{font-size:10px;font-weight:800;border-radius:999px;padding:3px 7px;border:1px solid color-mix(in srgb,var(--color-sea) 30%,transparent);color:var(--color-sea);background:transparent;cursor:pointer}
+.mi-mapa .mm-nivel:hover{background:color-mix(in srgb,var(--color-sea) 12%,transparent)}
+.mi-mapa .mm-frente{margin-top:18px;border-radius:16px;background:var(--color-code-bg);color:#EAF6F3;padding:16px 18px;display:grid;grid-template-columns:1.5fr .7fr;gap:16px;border:2px solid #FFC46B}
+.mi-mapa .mm-k{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#FFC46B}
+.mi-mapa .mm-frente h2{font-family:var(--font-display);font-size:23px;margin:7px 0 6px;color:#fff;display:flex;align-items:center;gap:8px}
+.mi-mapa .mm-moneda{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--color-coral);color:#fff;align-items:center;justify-content:center;flex:0 0 22px}
+.mi-mapa .mm-frente p{color:#bcd2ce;font-size:12px;margin:0 0 9px}
+.mi-mapa .mm-b{font-family:var(--font-display);font-weight:800;font-size:15px;color:#fff;margin:10px 0 4px}
+.mi-mapa .mm-prueba{border:1px solid #FFC46B;border-radius:12px;padding:11px 12px;font-size:11.5px;color:#EAF6F3}
+.mi-mapa .mm-prueba b{color:#FFC46B}
+.mi-mapa .mm-capas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.mi-mapa .mm-capa{border:1px solid color-mix(in srgb,var(--color-sea) 18%,transparent);border-radius:13px;background:var(--color-sand-card);padding:12px}
+.mi-mapa .mm-capa h3{font-family:var(--font-display);font-size:15px;color:var(--color-sea);margin:0 0 4px}
+.mi-mapa .mm-capa .mm-sub{font-size:10px;color:#6d7f80;margin-bottom:7px}
+.mi-mapa .mm-capa ul{list-style:none;padding:0;margin:0}
+.mi-mapa .mm-capa li{font-size:11px;padding:3px 0;color:#2c4449;display:flex;gap:6px}
+.mi-mapa footer.mm-foot{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--color-sea) 15%,transparent);padding-top:10px;font-size:10px;color:#6d7f80;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:700px){
+  .mi-mapa .mm-wrap{padding:14px 13px 26px}
+  .mi-mapa h1.mm-title{font-size:32px}
+  .mi-mapa .mm-filas{display:flex;flex-direction:column;gap:9px}
+  .mi-mapa .mm-fila{min-height:0}
+  .mi-mapa .mm-frente{grid-template-columns:1fr}
+  .mi-mapa .mm-capas{grid-template-columns:1fr}
+}

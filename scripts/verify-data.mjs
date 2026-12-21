@@ -125,6 +125,24 @@ for (const file of files) {
     ok.push(`${file}: glosario ${glossary.length} términos`);
   }
 
+  const mapa = mod.MI_MAPA;
+  if (mapa) {
+    if (!Array.isArray(mapa.peldaños) || mapa.peldaños.length !== 5) fail(file, 'MI_MAPA debe tener 5 peldaños');
+    else {
+      let piezas = 0, marcados = 0;
+      mapa.peldaños.forEach((p, pi) => {
+        need(p, ['codigo', 'titulo', 'piezas'], `${file}:MI_MAPA.peldaños[${pi}]`);
+        (p.piezas || []).forEach((pz, zi) => {
+          need(pz, ['texto'], `${file}:MI_MAPA.peldaños[${pi}].piezas[${zi}]`);
+          piezas++;
+          if (pz.hecho) marcados++;
+        });
+      });
+      if (marcados !== 1) fail(file, `MI_MAPA: solo una pieza puede marcarse (hay ${marcados})`);
+      ok.push(`${file}: Mi mapa ${mapa.peldaños.length} peldaños · ${piezas} piezas · ${marcados} marcada`);
+    }
+  }
+
   const dicc = mod.AGENTE_2027;
   if (dicc) {
     if (!Array.isArray(dicc) || dicc.length === 0) fail(file, 'AGENTE_2027 vacío');
@@ -164,7 +182,7 @@ for (const file of files) {
     ok.push(`${file}: ${name} → ${challenges.length} retos`);
   }
 
-  if (!glossary && !map && levels.length === 0 && !dicc) {
+  if (!glossary && !map && levels.length === 0 && !dicc && !mapa) {
     warnings.push(`${file}: sin exports reconocidos (BEGINNER_GLOSSARY / MAP_LEVELS / LEVEL_n_CHALLENGES / AGENTE_2027)`);
   }
 }
