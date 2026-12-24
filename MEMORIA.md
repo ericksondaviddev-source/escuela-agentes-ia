@@ -101,3 +101,9 @@ Webapp de programación estilo juego (CoddyMath) para la escuela de desarrollo p
 - Subidos y guardados como **No listado** en canal ED-Dev (`UC_blfxidH5_hTvv4MgLh2gg`): 9 videos (`docs/youtube-subidos.json`).
 - YouTube impuso **límite diario de cargas** tras 9 videos; ofrece verificación de teléfono única en `https://www.youtube.com/verify` (abierta en OpenCode). Falta esa verificación de Erickson para subir los 54 restantes.
 - `scripts/sincronizar-youtube.mjs` llena `YOUTUBE_CURSO` al terminar.
+
+## 2026-12-23 — CURSO COMPLETO EN YOUTUBE (63/63)
+- Los 63 videos (V00–V62) están subidos al canal ED-Dev como **No listado**; IDs en `docs/youtube-subidos.json`, títulos y descripciones en `docs/manifiesto-youtube.json`/`.csv`.
+- `scripts/sincronizar-youtube.mjs` llenó `YOUTUBE_CURSO` (63 entradas) en `src/data/videosExternos.js`; embeds `youtube-nocookie.com/embed/<id>` al tocar (carga liviana).
+- Commit `5585131` subido a GitHub y desplegado por Vercel. En la URL viva `https://escuela-agentes-ia-dnf8.vercel.app/` el grupo «Nuestro curso en YouTube» muestra **63** y el link de V00 apunta a `youtube-nocookie.com/embed/rQzniJfDJtI` (HTTP 200); muestreo V00/V31/V62 → 200.
+- Base intacta: 13 niveles · 52 retos · 73 términos · 63 videos.

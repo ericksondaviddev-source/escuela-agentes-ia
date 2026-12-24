@@ -67,3 +67,9 @@
 - YouTube re-renderiza el editor durante la carga: reintentar el llenado de título/descripción hasta que haya 2 `[contenteditable]`.
 -tras cada guardado aparece un diálogo «Procesando video» (SD) que debe cerrarse antes de la siguiente subida.
 - Límite diario de cargas sin verificar teléfono: ~9 videos; verificación única en youtube.com/verify levanta el límite.
+
+## 2026-12-23 — correcciones YouTube
+- Verificación única de teléfono (`youtube.com/verify`) levanta el límite diario de ~9 cargas; la hizo Erickson.
+- `tools.browser.files.upload` limita a 5 MiB por archivo: recomprimir con ffmpeg `-crf 27` los 13 MP4 >5 MiB en carpeta temporal y borrarla al terminar.
+- En Bun, `Bun.file(ruta).size` (propiedad) es sincrónica y devuelve 0 si no existe; `.size()` y `.exists()` son asíncronas (no usarlas como prueba sync).
+- El editor de YouTube re-renderiza durante la carga: reintentar llenado de título/descripción hasta que haya 2 `[contenteditable]`.
