@@ -1,0 +1,506 @@
+[
+  {
+    "archivo": "public/videos/v00.mp4",
+    "id": "v00",
+    "titulo": "ED-Dev · Cómo usar esta escuela (PORTADA · EMPIEZA AQUÍ)",
+    "chip": "PORTADA · EMPIEZA AQUÍ",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Cómo usar esta escuela (PORTADA · EMPIEZA AQUÍ)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v01.mp4",
+    "id": "v01",
+    "titulo": "ED-Dev · Qué es un programa (NIVEL 01 · TEORÍA)",
+    "chip": "NIVEL 01 · TEORÍA",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Qué es un programa (NIVEL 01 · TEORÍA)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v02.mp4",
+    "id": "v02",
+    "titulo": "ED-Dev · 1.1 · ¿Qué imprime? · Lee antes de correr",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 1.1 · ¿Qué imprime? · Lee antes de correr\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v03.mp4",
+    "id": "v03",
+    "titulo": "ED-Dev · Tipos: texto, número (NIVEL 01 · TEORÍA)",
+    "chip": "NIVEL 01 · TEORÍA",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Tipos: texto, número (NIVEL 01 · TEORÍA)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v04.mp4",
+    "id": "v04",
+    "titulo": "ED-Dev · 1.2 · Predice el tipo · La trampa del método en sitio",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 1.2 · Predice el tipo · La trampa del método en sitio\n¿Qué nombre de tipo imprimirá `type(result).__name__`?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v05.mp4",
+    "id": "v05",
+    "titulo": "ED-Dev · Qué es un test (NIVEL 01 · TEORÍA)",
+    "chip": "NIVEL 01 · TEORÍA",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Qué es un test (NIVEL 01 · TEORÍA)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v06.mp4",
+    "id": "v06",
+    "titulo": "ED-Dev · 1.3 · El test decide · Juez automático con assert",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 1.3 · El test decide · Juez automático con assert\n¿Cuando Python ejecute los 3 tests en orden, ¿cuál es el veredicto?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v07.mp4",
+    "id": "v07",
+    "titulo": "ED-Dev · 1.4 · Boss: caza el bug · El caso vacío: average([])",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 1.4 · Boss: caza el bug · El caso vacío: average([])\n¿Qué sucede realmente en Python al ejecutar `average([])`?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v08.mp4",
+    "id": "v08",
+    "titulo": "ED-Dev · for y range: el barrido (NIVEL 02 · TEORÍA)",
+    "chip": "NIVEL 02 · TEORÍA",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · for y range: el barrido (NIVEL 02 · TEORÍA)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v09.mp4",
+    "id": "v09",
+    "titulo": "ED-Dev · 2.1 · for y range · Cuenta hasta donde digas",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 2.1 · for y range · Cuenta hasta donde digas\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v10.mp4",
+    "id": "v10",
+    "titulo": "ED-Dev · while: repetir mientras (NIVEL 02 · TEORÍA)",
+    "chip": "NIVEL 02 · TEORÍA",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · while: repetir mientras (NIVEL 02 · TEORÍA)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v11.mp4",
+    "id": "v11",
+    "titulo": "ED-Dev · 2.2 · while · El contador que decide cuándo parar",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 2.2 · while · El contador que decide cuándo parar\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v12.mp4",
+    "id": "v12",
+    "titulo": "ED-Dev · Casos borde: contar fallos (NIVEL 02 · TEORÍA)",
+    "chip": "NIVEL 02 · TEORÍA",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Casos borde: contar fallos (NIVEL 02 · TEORÍA)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v13.mp4",
+    "id": "v13",
+    "titulo": "ED-Dev · 2.3 · contar fallos · El test cuenta, no adivina",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 2.3 · contar fallos · El test cuenta, no adivina\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v14.mp4",
+    "id": "v14",
+    "titulo": "ED-Dev · 2.4 · Boss: el test manda · Tres asserts que mandan",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 2.4 · Boss: el test manda · Tres asserts que mandan\n¿Qué imprime Python al ejecutar los 3 asserts en orden?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v15.mp4",
+    "id": "v15",
+    "titulo": "ED-Dev · Caza el bug (NIVEL 03 · ADELANTO)",
+    "chip": "NIVEL 03 · ADELANTO",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Caza el bug (NIVEL 03 · ADELANTO)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v16.mp4",
+    "id": "v16",
+    "titulo": "ED-Dev · Escribe la spec (NIVEL 04 · ADELANTO)",
+    "chip": "NIVEL 04 · ADELANTO",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Escribe la spec (NIVEL 04 · ADELANTO)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v17.mp4",
+    "id": "v17",
+    "titulo": "ED-Dev · Haz scripts (NIVEL 05 · ADELANTO)",
+    "chip": "NIVEL 05 · ADELANTO",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Haz scripts (NIVEL 05 · ADELANTO)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v18.mp4",
+    "id": "v18",
+    "titulo": "ED-Dev · Tu skill verificada (BOSS FINAL · ADELANTO)",
+    "chip": "BOSS FINAL · ADELANTO",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Tu skill verificada (BOSS FINAL · ADELANTO)\nVertical 1080×1920 · Python real en el navegador.\nJuega el reto y verifica tu respuesta en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v19.mp4",
+    "id": "v19",
+    "titulo": "ED-Dev · 3.1 · NameError · El nombre mal escrito",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 3.1 · NameError · El nombre mal escrito\n¿Qué sucede realmente al ejecutar este código?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v20.mp4",
+    "id": "v20",
+    "titulo": "ED-Dev · 3.2 · KeyError · La clave que no está",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 3.2 · KeyError · La clave que no está\n¿Qué sucede realmente al ejecutar este código?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v21.mp4",
+    "id": "v21",
+    "titulo": "ED-Dev · 3.3 · IndexError · La posición que no existe",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 3.3 · IndexError · La posición que no existe\n¿Qué sucede realmente al ejecutar este código?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v22.mp4",
+    "id": "v22",
+    "titulo": "ED-Dev · 3.4 · Boss: caza el bug · El divisor cero disfrazado",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 3.4 · Boss: caza el bug · El divisor cero disfrazado\n¿Qué sucede realmente al ejecutar el caso borde?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v23.mp4",
+    "id": "v23",
+    "titulo": "ED-Dev · 4.1 · Escribe la spec · La función que promete doble",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 4.1 · Escribe la spec · La función que promete doble\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v24.mp4",
+    "id": "v24",
+    "titulo": "ED-Dev · 4.2 · El caso borde en la spec · Vacío devuelve 0, dice la spec",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 4.2 · El caso borde en la spec · Vacío devuelve 0, dice la spec\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v25.mp4",
+    "id": "v25",
+    "titulo": "ED-Dev · 4.3 · Tipos del contrato · Texto entra, texto sale",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 4.3 · Tipos del contrato · Texto entra, texto sale\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v26.mp4",
+    "id": "v26",
+    "titulo": "ED-Dev · 4.4 · Boss: el contrato manda · Dos asserts salidos de la spec",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 4.4 · Boss: el contrato manda · Dos asserts salidos de la spec\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v27.mp4",
+    "id": "v27",
+    "titulo": "ED-Dev · 5.1 · Scripts: contar lo repetido · Cuenta los a.txt sin mirarlos",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 5.1 · Scripts: contar lo repetido · Cuenta los a.txt sin mirarlos\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v28.mp4",
+    "id": "v28",
+    "titulo": "ED-Dev · 5.2 · Scripts: acumular · El total de ventas sin calculadora",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 5.2 · Scripts: acumular · El total de ventas sin calculadora\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v29.mp4",
+    "id": "v29",
+    "titulo": "ED-Dev · 5.3 · Scripts: el paso de range · Copias cada 6 horas",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 5.3 · Scripts: el paso de range · Copias cada 6 horas\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v30.mp4",
+    "id": "v30",
+    "titulo": "ED-Dev · 5.4 · Boss: el script que nunca rompe · Inventario con respaldo",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 5.4 · Boss: el script que nunca rompe · Inventario con respaldo\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v31.mp4",
+    "id": "v31",
+    "titulo": "ED-Dev · Boss · La skill verificada I · Tu primera skill: promedio",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Boss · La skill verificada I · Tu primera skill: promedio\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v32.mp4",
+    "id": "v32",
+    "titulo": "ED-Dev · Boss · La skill verificada II · El typo que delata al agente",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Boss · La skill verificada II · El typo que delata al agente\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v33.mp4",
+    "id": "v33",
+    "titulo": "ED-Dev · Boss · La skill verificada III · La suite que cuenta, no opina",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Boss · La skill verificada III · La suite que cuenta, no opina\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v34.mp4",
+    "id": "v34",
+    "titulo": "ED-Dev · Boss · La skill verificada IV · La guardia que cierra el curso",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · Boss · La skill verificada IV · La guardia que cierra el curso\n¿Qué salida exacta imprimirá Python?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v35.mp4",
+    "id": "v35",
+    "titulo": "ED-Dev · 6.1 · ¿Qué hace? · Dos funciones, una historia",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 6.1 · ¿Qué hace? · Dos funciones, una historia\n¿Qué imprime realmente el módulo?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v36.mp4",
+    "id": "v36",
+    "titulo": "ED-Dev · 6.2 · Traza · El precio que cambia de valor",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 6.2 · Traza · El precio que cambia de valor\n¿Qué imprime el código?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v37.mp4",
+    "id": "v37",
+    "titulo": "ED-Dev · 6.3 · Code smell · Tres veces el mismo bloque",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 6.3 · Code smell · Tres veces el mismo bloque\n¿Qué imprime el código?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v38.mp4",
+    "id": "v38",
+    "titulo": "ED-Dev · 6.4 · Boss · El cambio que rompe sin avisar",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 6.4 · Boss · El cambio que rompe sin avisar\n¿Qué imprime el código?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v39.mp4",
+    "id": "v39",
+    "titulo": "ED-Dev · 7.1 · ¿Dónde arranca? · Tres archivos, una flecha",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 7.1 · ¿Dónde arranca? · Tres archivos, una flecha\nEjecutas `main.py`. ¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v40.mp4",
+    "id": "v40",
+    "titulo": "ED-Dev · 7.2 · Flujo del dato · De la config a la pantalla",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 7.2 · Flujo del dato · De la config a la pantalla\n¿Qué imprime el programa?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v41.mp4",
+    "id": "v41",
+    "titulo": "ED-Dev · 7.3 · Impacto · Dos llamadas, una rompe",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 7.3 · Impacto · Dos llamadas, una rompe\nHay dos llamadas. ¿Qué pasa en la segunda?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v42.mp4",
+    "id": "v42",
+    "titulo": "ED-Dev · 7.4 · Boss · El cambio que rompe a un llamador",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 7.4 · Boss · El cambio que rompe a un llamador\nCon el cambio a `[clave]`, ¿qué imprime el programa?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v43.mp4",
+    "id": "v43",
+    "titulo": "ED-Dev · 8.1 · Estrategia · La función que elige el descuento",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 8.1 · Estrategia · La función que elige el descuento\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v44.mp4",
+    "id": "v44",
+    "titulo": "ED-Dev · 8.2 · Adaptador · Dos formatos, una respuesta",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 8.2 · Adaptador · Dos formatos, una respuesta\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v45.mp4",
+    "id": "v45",
+    "titulo": "ED-Dev · 8.3 · Repositorio · Guardar y buscar en un solo lugar",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 8.3 · Repositorio · Guardar y buscar en un solo lugar\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v46.mp4",
+    "id": "v46",
+    "titulo": "ED-Dev · 8.4 · Boss · El notificador que avisa a todos",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 8.4 · Boss · El notificador que avisa a todos\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v47.mp4",
+    "id": "v47",
+    "titulo": "ED-Dev · 9.1 · Filtrar archivos · Solo los .txt, por favor",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 9.1 · Filtrar archivos · Solo los .txt, por favor\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v48.mp4",
+    "id": "v48",
+    "titulo": "ED-Dev · 9.2 · Limpiar texto · Espacios de más, fuera",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 9.2 · Limpiar texto · Espacios de más, fuera\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v49.mp4",
+    "id": "v49",
+    "titulo": "ED-Dev · 9.3 · Agrupar · Las ventas de cada uno",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 9.3 · Agrupar · Las ventas de cada uno\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v50.mp4",
+    "id": "v50",
+    "titulo": "ED-Dev · 9.4 · Boss · Registros incompletos",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 9.4 · Boss · Registros incompletos\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v51.mp4",
+    "id": "v51",
+    "titulo": "ED-Dev · 10.1 · Programar el ritmo · Respaldos cada 2 días",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 10.1 · Programar el ritmo · Respaldos cada 2 días\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v52.mp4",
+    "id": "v52",
+    "titulo": "ED-Dev · 10.2 · Informe · El informe que se arma solo",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 10.2 · Informe · El informe que se arma solo\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v53.mp4",
+    "id": "v53",
+    "titulo": "ED-Dev · 10.3 · Leer la salida · El script que lee a otro programa",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 10.3 · Leer la salida · El script que lee a otro programa\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v54.mp4",
+    "id": "v54",
+    "titulo": "ED-Dev · 10.4 · Boss · Tu script como comando",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 10.4 · Boss · Tu script como comando\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v55.mp4",
+    "id": "v55",
+    "titulo": "ED-Dev · 11.1 · Spec · Bisiesto: el borde que casi nadie escribe",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 11.1 · Spec · Bisiesto: el borde que casi nadie escribe\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v56.mp4",
+    "id": "v56",
+    "titulo": "ED-Dev · 11.2 · Revisión · Sus pruebas dicen «esperado 0»",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 11.2 · Revisión · Sus pruebas dicen «esperado 0»\n¿Qué pasa al ejecutar las dos pruebas?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v57.mp4",
+    "id": "v57",
+    "titulo": "ED-Dev · 11.3 · Checklist · La revisión que atrapa el tipo raro",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 11.3 · Checklist · La revisión que atrapa el tipo raro\n¿Qué pasa en la segunda llamada?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v58.mp4",
+    "id": "v58",
+    "titulo": "ED-Dev · 11.4 · Boss · El ciclo completo en una función",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 11.4 · Boss · El ciclo completo en una función\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v59.mp4",
+    "id": "v59",
+    "titulo": "ED-Dev · 12.1 · Suite · La suite que cuenta fallos",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 12.1 · Suite · La suite que cuenta fallos\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v60.mp4",
+    "id": "v60",
+    "titulo": "ED-Dev · 12.2 · ¿El test atrapa? · Cambia un símbolo y mira si el test grita",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 12.2 · ¿El test atrapa? · Cambia un símbolo y mira si el test grita\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v61.mp4",
+    "id": "v61",
+    "titulo": "ED-Dev · 12.3 · Refactor · Mismo resultado, menos piezas",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 12.3 · Refactor · Mismo resultado, menos piezas\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  },
+  {
+    "archivo": "public/videos/v62.mp4",
+    "id": "v62",
+    "titulo": "ED-Dev · 12.4 · Boss final · La suite que mide tu skill",
+    "chip": "",
+    "guion": "",
+    "descripcion": "Escuela de Desarrollo con Agentes de IA — ED-Dev.\nED-Dev · 12.4 · Boss final · La suite que mide tu skill\n¿Qué imprime?\nJuega el reto y verifica con Python real en la app: eddev.vercel.app"
+  }
+]

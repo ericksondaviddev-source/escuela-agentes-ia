@@ -57,3 +57,13 @@
 - 2026-12-20: en Alpine, `x-if` necesita UNA sola raíz: `<template x-if><br><span>…</span></template>` se ignoró y la evidencia «256 despliegues» no aparecía sin error en consola. Envolver en un único `<span>`. Verificado en DOM y capturas.
 - 2026-12-15: un service worker propio debe NUNCA responder navegaciones ni cachear HTML: solo assets versionados por hash, borrar cachés de otros SW al activar y registrarse únicamente en producción. Verificado: tras recarga siguen los 13 niveles y la caché solo contiene /icon.svg.
 - 2026-12-14: dos archivos de datos exportan LEVEL_6_CHALLENGES (bossData.js y level6Data.js): importar siempre con alias distinto en main.js y no asumir que el nombre del export identifica al nivel. Verificado una vez.
+
+## 2026-12-23 — correcciones
+- NO abrir Chrome externo ni pedir a Erickson que logee en pestañas: la sesión de Vercel vive en el navegador de OpenCode y ahí se importa y despliega.
+- `vercel login` / `vercel deploy --temporary` por CLI fallan en esta PC (API y builder local); usar GitHub → importar en Vercel desde `tools.browser`.
+
+## 2026-12-23 — YouTube Studio
+- La subida se automatiza dentro del navegador de OpenCode con `tools.browser.files.upload` sobre `input[name=Filedata]` (revelarlo con evaluate antes del snapshot); NO requiere API key ni Google Cloud.
+- YouTube re-renderiza el editor durante la carga: reintentar el llenado de título/descripción hasta que haya 2 `[contenteditable]`.
+-tras cada guardado aparece un diálogo «Procesando video» (SD) que debe cerrarse antes de la siguiente subida.
+- Límite diario de cargas sin verificar teléfono: ~9 videos; verificación única en youtube.com/verify levanta el límite.
