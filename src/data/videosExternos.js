@@ -205,9 +205,9 @@ export const YOUTUBE_CURSO = [
   {
     "id": "v24",
     "titulo": "4.2 · El caso borde en la spec · Vacío devuelve 0, dice la spec",
-    "url": "https://www.youtube-nocookie.com/embed/JgEjzbJ-v-Q",
+    "url": "https://www.youtube-nocookie.com/embed/TuMqEMKbNi4",
     "nivel": "",
-    "youtubeId": "JgEjzbJ-v-Q"
+    "youtubeId": "TuMqEMKbNi4"
   },
   {
     "id": "v25",
