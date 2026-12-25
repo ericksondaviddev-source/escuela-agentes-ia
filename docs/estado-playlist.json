@@ -1,0 +1,130 @@
+{
+  "v00": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "ya",
+    "err": null
+  },
+  "v01": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "ya",
+    "err": null
+  },
+  "v02": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "ya",
+    "err": null
+  },
+  "v03": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "ya",
+    "err": null
+  },
+  "v04": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "publicado",
+    "err": null
+  },
+  "v05": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "ya",
+    "err": null
+  },
+  "v06": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "publicado",
+    "err": null
+  },
+  "v07": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "ya",
+    "err": null
+  },
+  "v08": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "publicado",
+    "err": null
+  },
+  "v09": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "borrador",
+    "err": null
+  },
+  "v10": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "re-subido",
+    "err": null,
+    "idNuevo": "8Oh1d5Ly6PI",
+    "idViejo": "B8pF3OcE4Iw"
+  },
+  "v11": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "publicado",
+    "err": null
+  },
+  "v12": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "ya",
+    "err": null
+  },
+  "v13": {
+    "visOk": true,
+    "pl": true,
+    "verif": true,
+    "flujo": "publicado",
+    "youtubeId": "swl2-fBWDXk"
+  },
+  "v14": {
+    "visOk": false,
+    "pl": false,
+    "verif": false,
+    "flujo": "borrador",
+    "err": " | vis no publico"
+  },
+  "v15": {
+    "visOk": false,
+    "pl": false,
+    "verif": false,
+    "flujo": "borrador",
+    "err": " | vis no publico"
+  },
+  "v16": {
+    "visOk": false,
+    "pl": false,
+    "verif": false,
+    "flujo": "borrador",
+    "err": " | vis no publico"
+  },
+  "v17": {
+    "visOk": false,
+    "pl": false,
+    "verif": false,
+    "flujo": "borrador",
+    "err": " | vis no publico"
+  }
+}

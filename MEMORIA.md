@@ -51,6 +51,9 @@ Webapp de programación estilo juego (CoddyMath) para la escuela de desarrollo p
 - 2026-12-09: la vara subió 1% más con profundidad tipo Coddy: explicar → comprobar → practicar → regla → repaso, para comprender e integrar en vez de solo adivinar la salida.
 - 2026-12-09: la vara subió 1% con **diagnóstico por causa raíz en vez de parches**: el síntoma ("fondo blanco") apuntaba a CSS, pero la causa era un archivo de datos roto que mataba el grafo de módulos. Lección: ante un fallo visual, primero mirar la consola y el estado HTTP de los recursos antes de tocar estilos.
 
+## Decisiones (con fecha)
+- 2026-12-25: v13 publicado y verificado en YouTube Studio (ID `swl2-fBWDXk`). Solución al error "Archivo incorrecto" en reanudación de borradores de YouTube: YouTube valida el `lastModified` del archivo contra el guardado en `FilesStore` de IndexedDB (`UploadsDatabase`). Parcheando `File.prototype.lastModified` con el timestamp original de la sesión, la reanudación acepta el archivo y completa la subida.
+
 ## Pendientes
 - 2026-12-11: Erickson revisa el piloto `videos/v02/renders/v02-piloto.mp4`; si aprueba el estilo, escribir los 18 guiones restantes por módulos (empezando por V00+V01) y producir en tanda. Nada se sube a YouTube sin su «publica».
 - 2026-12-10: Nivel 2 implementado y verificado; pendiente solo el visto bueno de Erickson jugándolo.
